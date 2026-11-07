@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Literacy for College Students, version 2</title>
+<meta name="description" content="Six interactive modules covering how AI works, what it gets wrong, how to prompt it, the ethics of using it, how to study with it, and how to disclose your AI use. Version 2, aligned with the U.S. Department of Labor AI Literacy Framework.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fdfdf8; --panel:#f4efe3; --card:#ffffff; --ink:#171713; --ink-soft:#44443c;
+  --faint:#6f6a5c; --amber:#ffb224; --teal:#3ec6b8; --teal-ink:#177e70; --teal-tint:#d8f0ec;
+  --red:#b3402a; --linec:#ddd5bf;
+  --line:1px solid var(--linec);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:'Archivo',sans-serif;font-size:17px;line-height:1.58;}
+a{color:var(--teal-ink);text-underline-offset:3px}
+a:hover{color:var(--ink)}
+button{font-family:inherit;cursor:pointer}
+h1,h2,h3{font-family:'Archivo',sans-serif;font-weight:800;line-height:1.12;letter-spacing:-.02em;margin:.5em 0 .35em}
+h1{font-size:46px}
+h2{font-size:32px}
+h3{font-size:22px}
+p{margin:.55em 0}
+.small{font-size:15px;color:var(--ink-soft)}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:13px}
+.hand{font-family:'Caveat',cursive;font-size:22px;line-height:1.3;color:var(--ink-soft)}
+.wrap{max-width:760px;margin:0 auto;padding:28px 22px 60px}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;border:var(--line);padding:8px 12px;z-index:10}
+.skip:focus{left:8px;top:8px}
+.topbar{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between;padding:26px 22px 0;max-width:760px;margin:0 auto}
+.brand{font-family:'Archivo',sans-serif;font-size:22px;font-weight:900;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+.brand small{font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft)}
+nav.mainnav{display:flex;flex-wrap:wrap;gap:4px 16px;font-family:'IBM Plex Mono',monospace;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+nav.mainnav a,nav.mainnav button{background:none;border:none;padding:0;font-family:'IBM Plex Mono',monospace;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+nav.mainnav a:hover,nav.mainnav button:hover{color:var(--teal-ink)}
+.saved{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--teal-ink);min-width:70px}
+.panel{background:var(--panel);border:var(--line);border-radius:18px;padding:20px 22px;margin:26px 0}
+.sticker{display:inline-block;background:var(--amber);border:var(--line);padding:4px 12px;
+  font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;border-radius:999px;color:var(--ink)}
+.sticker.teal{background:var(--teal-tint)}
+.hero{text-align:left;margin-top:34px}
+.hero .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft)}
+.hero .sub{font-size:18px;line-height:1.55}
+.num{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;
+  border:var(--line);border-radius:50%;
+  font-family:'Archivo',sans-serif;font-size:20px;font-weight:800;background:#fff;flex:none}
+.num.amber{background:var(--amber)}
+.num.teal{background:var(--teal-tint)}
+.module-card{display:flex;gap:16px;align-items:flex-start;text-align:left;width:100%;background:#fff;
+  border:var(--line);border-radius:18px;padding:18px 20px;margin:14px 0;
+  font-size:16px;color:var(--ink)}
+.module-card:hover{border-color:var(--amber)}
+.module-card h3{margin:0;font-size:22px}
+.module-card .tag{font-size:15px;color:var(--ink-soft)}
+.bar{height:12px;border:var(--line);background:#fff;margin:10px 0 4px;border-radius:999px;overflow:hidden}
+.bar > span{display:block;height:100%;background:var(--teal)}
+.bar.amberbar > span{background:var(--amber)}
+.btn{display:inline-block;background:#fff;border:var(--line);border-radius:8px;
+  padding:10px 16px;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);
+  text-decoration:none}
+.btn.primary{background:var(--amber);border-color:var(--amber)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+.pill{display:inline-block;border:var(--line);background:#fff;padding:6px 12px;margin:0 8px 8px 0;
+  font-size:15px;font-weight:600;border-radius:999px;cursor:pointer}
+.pill.done{background:var(--teal-tint)}
+.pill.missed{background:#fbe3d8}
+.pill.current{outline:3px solid var(--amber);outline-offset:2px}
+input[type=text],textarea,select{font-family:'Archivo',sans-serif;font-size:16px;color:var(--ink);
+  background:#fff;border:var(--line);border-radius:8px;padding:8px 10px;width:100%}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-weight:700;margin:14px 0 4px}
+.quiz{border-top:2px solid var(--linec);margin-top:26px;padding-top:8px}
+.quiz legend,.quiz .q{font-family:'Archivo',sans-serif;font-size:20px;font-weight:800}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:var(--line);margin:8px 0;
+  padding:10px 12px;font-size:16px;border-radius:8px}
+.opt.sel{outline:3px solid var(--ink);outline-offset:1px}
+.opt.correct{background:var(--teal-tint)}
+.opt.wrong{background:#fbe3d8}
+.feedback{border:var(--line);border-radius:18px;padding:12px 14px;margin:12px 0;background:#fff}
+.feedback.good{background:var(--teal-tint)}
+.callout{border:var(--line);border-left:4px solid var(--amber);background:#fff;padding:14px 18px;margin:20px 0;border-radius:18px}
+.quote{font-family:Georgia,serif;font-style:italic;font-size:19px;line-height:1.5}
+.gloss{border-bottom:2px dashed var(--ink);cursor:help;position:relative}
+.gloss .tip{display:none;position:absolute;left:0;bottom:130%;width:260px;background:#fff;border:var(--line);
+  padding:10px 12px;font-size:15px;line-height:1.4;z-index:5;border-radius:8px}
+.gloss:hover .tip,.gloss:focus .tip{display:block}
+.chat{border:var(--line);border-radius:18px;background:#fff;height:320px;overflow-y:auto;padding:14px;margin:12px 0}
+.msg{margin:8px 0;max-width:92%}
+.msg.user{text-align:right;margin-left:auto}
+.msg .bubble2{display:inline-block;border:var(--line);border-radius:12px;padding:8px 12px;text-align:left;background:#fff}
+.msg.assistant .bubble2{background:var(--panel)}
+.msg.user .bubble2{background:var(--teal-tint)}
+.modebtn{margin:0 8px 8px 0}
+.modebtn.on{background:var(--amber);border-color:var(--amber)}
+.chip{display:inline-block;border:var(--line);background:#fff;padding:6px 12px;margin:0 8px 8px 0;
+  font-size:15px;font-weight:600;cursor:pointer;border-radius:999px}
+.chip.on{background:var(--amber);border-color:var(--amber)}
+table.map{width:100%;border-collapse:collapse;font-size:16px}
+table.map th,table.map td{border:var(--line);padding:10px 12px;text-align:left;vertical-align:top;background:#fff}
+table.map th{font-family:'Archivo',sans-serif;font-size:16px;font-weight:800}
+.statgrid{display:flex;flex-wrap:wrap;gap:14px;margin:16px 0}
+.stat{flex:1 1 140px;border:var(--line);border-radius:18px;background:#fff;padding:12px;text-align:center}
+.stat b{display:block;font-family:'Archivo',sans-serif;font-size:32px;font-weight:800;line-height:1}
+details{border:var(--line);border-radius:18px;background:#fff;padding:12px 16px;margin:12px 0}
+summary{cursor:pointer;font-family:'Archivo',sans-serif;font-size:18px;font-weight:800}
+.foot{margin-top:60px;padding-top:10px}
+.foot .vline{display:block;margin:0 auto}
+.foot p{font-size:15px;color:var(--ink-soft);text-align:center}
+.biglabel{font-family:'Archivo',sans-serif;font-size:20px;font-weight:800}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important}
+}
+@media (max-width:560px){
+  body{font-size:17px}
+  h1{font-size:38px}
+  h2{font-size:28px}
+  .wrap{padding:20px 16px 48px}
+  .gloss .tip{width:210px}
+}
+@media print{
+  nav.mainnav,.topbar .saved,.btnrow .noprint{display:none}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#app">Skip to main content</a>
+<header class="topbar">
+  <a class="brand" href="#" data-nav="home">ai literacy <small>version 2</small></a>
+  <span class="saved" id="savedFlag" aria-live="polite"></span>
+  <nav class="mainnav" aria-label="Main">
+    <a href="#" data-nav="home">[ home ]</a>
+    <a href="#" data-nav="framework">[ framework ]</a>
+    <a href="#" data-nav="explore">[ explore uses ]</a>
+    <a href="#" data-nav="glossary">[ glossary ]</a>
+    <a href="#" data-nav="progress">[ my progress ]</a>
+    <a href="#" data-nav="faculty">[ for instructors ]</a>
+  </nav>
+</header>
+<main class="wrap" id="app"></main>
+<footer class="wrap foot">
+  <svg class="vline" width="30" height="90" viewBox="0 0 30 90" aria-hidden="true">
+    <path d="M15 2 C 13 22, 17 40, 14 58 C 12 72, 16 82, 15 88" fill="none" stroke="#111" stroke-width="2"/>
+  </svg>
+  <p>version 2, hosted on spc-ilab.xyz. version 1 lives at chadmairn.github.io/AI-literacy.<br>
+  Aligned with the U.S. Department of Labor AI Literacy Framework (Training and Employment Notice 07-25, February 13, 2026). Alignment noted November 2026. Not certified or endorsed by the Department of Labor.<br>
+  Developed by Chad Mairn with AI assistance from Claude (Anthropic).</p>
+</footer>
+<script>
+const WORKER_URL = "https://ai-literacy-proxy.chadmairn.workers.dev";
+const WORKER_ANALYTICS_URL = WORKER_URL + "/analytics";
+const STORAGE_KEY = "ai-literacy-v2";
+const MODULES = [{"id": "how-ai-works", "emoji": "🧠", "title": "How AI Works", "color": "var(--accent)", "tagline": "Under the hood of generative AI", "sections": [{"id": "llm-basics", "title": "What is a Large Language Model?", "content": "ChatGPT, Claude, and Gemini are AI assistants that can converse with users in everyday human language. At the heart of each is a **Large Language Model (LLM)**, a type of generative AI that makes natural conversation possible. The LLM is the underlying component, and the assistant is the layer built on top of it that you interact with.\n\nLLMs are trained on enormous amounts of text (books, websites, code, and articles) using a process called **self-supervised learning**. The model learns to predict the next word in a sentence, billions of times, until it builds a rich statistical map of human language and knowledge.\n\nThe key insight is that a base LLM generates answers rather than retrieving them from a database. However, modern AI assistants increasingly combine generation with tool-based lookup (searching the web, running code, or querying databases), which is both what makes them powerful and what introduces new ways they can fail.", "quiz": {"question": "How do LLMs primarily learn?", "options": ["By memorizing a database of facts", "By predicting the next word in text, over and over", "By watching videos", "By playing logic games"], "correct": 1, "explanation": "LLMs learn through next-token prediction on massive text datasets, not by storing facts in a lookup table. This is why they can generalize, but also why they can hallucinate."}}, {"id": "how-output", "title": "How Does It Generate Text?", "content": "When you send a prompt, a base LLM does not retrieve a stored answer. It generates a response token by token (roughly word by word) by sampling from a probability distribution at each step. Modern AI assistants often combine this generation with tool use (searching the web or querying databases), but the core generation process remains probabilistic.\n\nThis is why responses can vary slightly even for the same prompt, and the model can be creative or wrong in novel ways. The temperature setting controls how much randomness is involved: higher means more creative, lower means more focused. This also explains why rephrasing the same question can produce different answers, because you are nudging the probability distribution.", "quiz": {"question": "Why might the same prompt give slightly different answers each time?", "options": ["A bug in the software", "The AI randomly chooses from its training data", "The model samples probabilistically at each step", "The internet changes the AI's knowledge in real-time"], "correct": 2, "explanation": "Generation is probabilistic. The model samples from a distribution, so outputs vary. This is a feature, not a bug."}}, {"id": "context-window", "title": "The Context Window", "content": "Every AI model has a context window, which is the maximum amount of text it can see at once. Think of it as working memory. Anything outside it is invisible to the model.\n\nModern models have grown dramatically, from around 4,000 tokens in 2020 to more than 1 million tokens today. In practice, recall can degrade in very long contexts, and the window must also hold tool requests, tool responses, and internal reasoning in thinking models, so practical effective length is often shorter than the technical limit.\n\nA 1,000 word college essay is approximately 1,300 to 1,500 tokens. In a long conversation, the model may forget things said early on because they have scrolled out of the window.", "quiz": {"question": "What happens to information outside the context window?", "options": ["It's stored in the model's long-term memory", "The model cannot access it during that conversation", "It's automatically summarized", "It slows the model down"], "correct": 1, "explanation": "The context window is the model's entire view during a conversation. Information outside it is inaccessible, though some AI systems automatically summarize or compact older context at the harness level."}}, {"id": "agentic-ai", "title": "Agentic AI and Physical AI", "content": "Most AI interactions are single-turn: you ask, the model answers. Agentic AI changes that. An agent can break a goal into steps, use tools (like web search or code execution), evaluate its own results, and loop back until the task is done without a human prompting each step.\n\nExamples you may encounter include:\n• An AI that researches a topic and summarizes findings for your review\n• A coding assistant that writes and debugs code iteratively\n• A customer service bot that looks up your account and processes a request automatically\n\n**Physical AI** extends this into the real world. Autonomous vehicles, surgical assistants, and warehouse robots do not just generate text. They perceive their environment and act within it in real time.\n\nThe key distinction is that today's AI responds. Agentic AI plans and acts. Physical AI plans, acts, and interacts with the physical world.", "quiz": {"question": "What distinguishes an AI agent from a standard chatbot?", "options": ["It has a larger context window", "It can plan, use tools, and take multi-step actions toward a goal", "It is connected to the internet", "It runs on specialized hardware"], "correct": 1, "explanation": "Agentic AI does not just respond. It reasons about goals, selects tools, evaluates outcomes, and iterates. That autonomy is what makes it qualitatively different from a single-turn interaction."}}]}, {"id": "hallucinations", "emoji": "🔍", "title": "What AI Gets Wrong", "color": "#F59E0B", "tagline": "Hallucinations, bias and errors", "sections": [{"id": "hallucinations", "title": "What Are Hallucinations?", "content": "AI hallucinations occur when a model confidently generates false information. Unlike a human who might say they do not know, an LLM is trained to always produce plausible-sounding text, so when it lacks knowledge, it invents.\n\nCommon examples include:\n• Fake citations and DOIs for academic papers\n• Incorrect dates, statistics, or historical facts\n• Made-up quotes attributed to real people\n• Nonexistent laws, court cases, or products\n\nThe danger is that the false information often sounds highly credible and specific. Always verify claims that matter.", "quiz": {"question": "Why do AI models hallucinate instead of just saying 'I don't know'?", "options": ["They're programmed to be overconfident", "They're trained to generate plausible text, not to assess truth", "Hallucinations are intentional features", "They only hallucinate on trick questions"], "correct": 1, "explanation": "LLMs optimize for generating coherent, plausible language rather than for truthfulness. When the model lacks knowledge, it still generates fluent text, which can look like confident facts."}}, {"id": "fact-checking", "title": "Lateral Reading: The Expert Move", "content": "Professional fact-checkers use a technique called lateral reading. Instead of reading deeply into one source, they immediately open new tabs to check what others say about that source.\n\nWhen verifying AI output:\n1. Identify the specific claim (not just the topic)\n2. Search for the original source (do not trust an AI citation without checking)\n3. Consult multiple independent sources (especially authoritative ones such as government sites, peer-reviewed journals, and primary sources)\n4. Check for recency. Note that LLMs have a training cutoff date, though many modern AI assistants can use tools to access current information. Even so, they may fail to invoke those tools and produce outdated answers.\n\nLibrary databases like JSTOR, PubMed, and your university's subscriptions are your best resources for verification.", "quiz": {"question": "What is 'lateral reading'?", "options": ["Reading a source from start to finish very carefully", "Opening other sources to verify claims about a source", "Reading two AI outputs and comparing them", "Skimming for key words"], "correct": 1, "explanation": "Lateral reading means leaving a source quickly to check what credible others say about it. This is faster and more effective than going deep into one source."}}, {"id": "bias", "title": "Bias in AI Systems", "content": "AI models reflect the biases in their training data, and training data is human-generated text that carries society's historical prejudices and imbalances.\n\nTypes of bias to watch for include:\n• **Representation bias** (where certain groups, languages, or perspectives are underrepresented)\n• **Historical bias** (where training on old data encodes old norms)\n• **Confirmation bias** (where the model may agree with you even when you are wrong)\n• **Cultural bias** (where the model defaults to Western, English-language perspectives)\n\nThis does not mean AI is useless. It means you need to critically evaluate outputs, especially for topics involving people, policy, and culture.", "quiz": {"question": "Where does bias in AI models come from?", "options": ["Intentional programming by developers", "Random errors in the training process", "The biases present in the training data", "Government regulations"], "correct": 2, "explanation": "Bias flows from training data. Since models learn from human-generated text, they absorb historical and cultural biases embedded in that text."}}]}, {"id": "prompting", "emoji": "✍️", "title": "Prompt Engineering", "color": "var(--accent2)", "tagline": "Get dramatically better results", "sections": [{"id": "what-is-prompting", "title": "Why Prompting Matters", "content": "The same AI model can give a mediocre answer or an excellent one, and the difference is often the prompt. Prompt engineering is the skill of crafting inputs that reliably produce high-quality outputs.\n\nYou do not need magic formulas. You need to communicate clearly:\n• Be specific about what you want (generic outputs often result from vague inputs. The AI may produce detailed, confident answers that are entirely irrelevant to your actual situation)\n• Give context by explaining who you are, what this is for, and what you already know\n• Specify the format you want (whether that is a list, an essay, a table, or code)\n• Set constraints around length, audience reading level, and tone\n\nThink of it like giving instructions to a very capable but literal assistant who needs clear direction.", "quiz": {"question": "What's the most important factor in getting good AI output?", "options": ["Using specific keywords the AI recognizes", "The clarity and specificity of your prompt", "Asking in formal English", "Making the prompt very long"], "correct": 1, "explanation": "Clear, specific, contextual prompts dramatically outperform vague ones. The model can only work with what you give it."}}, {"id": "techniques", "title": "Power Techniques", "content": "**Role prompting** means asking the model to take on a specific perspective (for example: \"You are an expert marine biologist. Explain bioluminescence to a first-year student.\"). Note that some research suggests role prompting can reduce performance on factual tasks, it works best for creative and explanatory tasks.\n\n**Chain of thought prompting** means asking the model to think step by step before answering. Many modern reasoning models now have this built in, so it matters less for those but remains useful for standard models.\n\n**Few-shot prompting** means showing two or three examples of the format you want and then asking the model to follow the pattern. This is often more effective than negative constraints for shaping output style.\n\n**Iterative refinement** is increasingly the most powerful technique, treat your first prompt as a draft, then refine based on what the AI produces. Most chat interfaces also let you edit a previous message and regenerate, which cleans up the conversation history and removes irrelevant tangents from the context window.\n\n**Negative constraints** mean telling the model what not to do. Use these with care, mentioning a concept even negatively can create an unwanted association. Providing an example of what you want is often more reliable than stating what you do not want.", "quiz": {"question": "What does 'chain of thought' prompting do?", "options": ["Makes the AI list its sources", "Forces the model to reason step by step before answering", "Links multiple AI conversations", "Breaks the prompt into smaller parts automatically"], "correct": 1, "explanation": "Asking the model to think step by step improves performance on reasoning tasks. Many modern reasoning models now have this built in, but for standard models it remains a useful technique."}}, {"id": "apis-webhooks", "title": "APIs vs. Webhooks", "content": "When you type a prompt and hit send, you are making an **API call**. You initiate the request, the AI responds, and the exchange ends. Think of it like calling a restaurant to check availability.\n\nA **webhook** reverses that flow. Instead of you asking, the system notifies you when something happens (like the restaurant texting you when your table is ready). You receive the update without initiating a request.\n\nThis matters for AI literacy because automation tools like Zapier and Make use webhooks to trigger AI tasks automatically when an event occurs (such as a new form submission or incoming email). Understanding the difference helps you think about AI not just as a chat interface but as a component in larger automated workflows.\n\nPrompts are for conversations. Webhooks are for automation.", "quiz": {"question": "What is the key difference between an API call and a webhook?", "options": ["API calls are faster than webhooks", "Webhooks only work with paid AI services", "An API call is a request you make; a webhook is a notification the system sends to you", "Webhooks require coding knowledge; API calls do not"], "correct": 2, "explanation": "The directionality is what matters. You pull data with an API call. A webhook pushes data to you when an event occurs. Both are fundamental to how AI integrates into real-world applications."}}, {"id": "live-practice", "title": "Live Practice Lab", "content": "__INTERACTIVE__", "quiz": null}]}, {"id": "ethics", "emoji": "⚖️", "title": "Ethics and Integrity", "color": "var(--accent4)", "tagline": "Academic honesty in the AI age", "sections": [{"id": "academic-integrity", "title": "Academic Integrity and AI", "content": "The core principle of academic integrity has not changed: your submitted work should represent your own thinking and learning. What has changed is the landscape.\n\nKey questions to ask yourself include:\n• Has your instructor permitted AI use for this assignment?\n• Are you using AI to enhance your thinking or to replace it?\n• Are you disclosing AI assistance where required?\n• Are you verifying AI-generated content before submitting it as fact?\n\nDifferent instructors have different policies, so always check. Silence does not mean permission. When in doubt, ask directly, because professors generally appreciate the proactive honesty.\n\n**SPC Policy:** Review SPC's [Academic Integrity Policies and Procedures](https://web.spcollege.edu/botrules/P4/P4_461.doc) for the full institutional guidelines on academic honesty.", "quiz": {"question": "If your professor hasn't mentioned AI, you can use it freely.", "options": ["True: silence means permission", "False: you should ask when policies aren't clear", "True: AI is just another tool like spellcheck", "False: AI is never allowed in academic work"], "correct": 1, "explanation": "Silence from an instructor is not permission. Academic integrity codes apply even when not explicitly stated. When unclear, ask."}}, {"id": "disclosure", "title": "How to Disclose AI Use", "content": "Transparency is the ethical foundation. If you use AI in your work, disclose it even if not explicitly required.\n\nCitation styles are evolving, but common approaches include the following:\n\n*APA:* OpenAI. (2024). ChatGPT (GPT-4) [Large language model]. https://chat.openai.com\n\n*MLA:* \"Prompt text here.\" ChatGPT, GPT-4 version, OpenAI, 15 Jan. 2024, chat.openai.com.\n\nBeyond formal citation, a methods note in your paper is often the most meaningful form of disclosure (for example: \"I used Claude to help brainstorm counterarguments in section 2, which I then researched and rewrote.\"). The next section introduces a dedicated AI disclosure form that makes this process structured and easy.", "quiz": {"question": "What's the most meaningful form of AI disclosure in academic work?", "options": ["A boilerplate disclaimer at the bottom", "A formal citation in the bibliography only", "A specific description of how and where AI was used", "Not disclosing, since AI is like a calculator"], "correct": 2, "explanation": "Specific, honest description of what AI helped with and how is more meaningful than generic disclaimers."}}, {"id": "hidden-costs", "title": "The Hidden Costs of AI", "content": "AI has costs that are not visible when you are chatting with it, and it is worth putting them in perspective.\n\nTraining a large AI model can emit significant CO₂, and data centers consume water for cooling. However, this is not unique to AI. Streaming a video on TikTok, YouTube, or Netflix, scrolling Instagram, running a Google search, and sending emails all consume data center energy too. The difference is scale and growth rate: AI workloads are growing faster than efficiency gains.\n\nData labeling and content moderation rely heavily on low-paid workers who are often exposed to harmful content. AI is also automating tasks across many industries, a reality with complex effects on labor markets.\n\nFinally, inputs to commercial AI tools may be used for training, so you should avoid sharing sensitive personal, medical, or confidential information unless you have reviewed the privacy policy.\n\nThe goal is not to avoid AI entirely, but to use it intentionally. The same critical awareness you should bring to any technology platform.", "quiz": {"question": "Which of the following is a genuine hidden cost of AI systems?", "options": ["AI responses take days to generate", "Data center operations consume significant energy and water", "AI companies never make a profit", "AI can only be accessed by wealthy institutions"], "correct": 1, "explanation": "AI inference and training require enormous computational resources. Data center energy use is not unique to AI: streaming, social media, and search all carry similar costs. What distinguishes AI is the rate of growth in energy demand."}}]}, {"id": "study-skills", "emoji": "📚", "title": "AI for Learning", "color": "var(--cyan)", "tagline": "Supercharge your studying (responsibly)", "sections": [{"id": "study-techniques", "title": "High-Value Study Uses", "content": "AI can be a powerful learning tool when used to support your thinking rather than replace it.\n\nYou can ask AI to explain a concept differently (for example: \"Explain Keynesian economics as if I am a first-year student\") and then ask follow-up questions until it clicks. You can set up a Socratic dialogue by asking the AI to quiz you on a topic one question at a time with feedback. This works well for open-ended review and is a legitimate form of exam preparation when used to understand material, not memorize outputs. You can use AI as a rubber duck by explaining your reasoning and asking it to find flaws or gaps. You can request practice problems at a specific difficulty level, or ask the AI to generate a practice exam from your course materials. You can ask for concept maps by requesting the five most important concepts connected to a topic and how they relate.\n\nThe key rule is that after every AI interaction you should close the tab and write the key idea in your own words. If you cannot, you have not learned it.", "quiz": {"question": "What should you do after AI explains a concept to you?", "options": ["Copy the explanation into your notes", "Ask the AI to explain it again in more detail", "Try to write the key idea in your own words without AI", "Move on to the next topic"], "correct": 2, "explanation": "Active recall (reconstructing information without looking at it) is the most evidence-backed learning technique. AI explanations only help if you then process them yourself."}}, {"id": "when-not-to", "title": "When NOT to Use AI", "content": "Some cognitive tasks are worth doing the hard way because the struggle is the learning. These include:\n\n• First drafts of creative work (because the thinking that happens while you write is irreplaceable)\n• Mathematical derivations (because working through steps builds intuition that AI would shortcut)\n• Reading primary sources (because engaging with original texts builds critical thinking that AI cannot replicate)\n• Forming your own opinions on ethical or interpretive questions (because you should develop your view before consulting AI)\n• Practicing for closed-AI exams without AI. If the exam does not allow AI, your practice under exam conditions should not either. This is different from using AI for open-ended study and review, which is valuable.\n\nThe test to apply is whether completing this task with AI would leave you less capable of doing similar tasks in the future. If the answer is yes, do it yourself.", "quiz": {"question": "Why might writing your first draft yourself, without AI, be valuable?", "options": ["AI first drafts are lower quality", "The thinking that happens during writing is part of the learning", "Professors can always detect AI writing", "AI doesn't understand the assignment"], "correct": 1, "explanation": "The messy, effortful process of writing a first draft (organizing thoughts, finding gaps in knowledge) is cognitively valuable. AI shortcuts that process, which means you skip the learning."}}, {"id": "future-skills", "title": "Skills for an AI-Augmented Future", "content": "The skills that will matter most as AI continues to develop are:\n\n• **Critical evaluation** (knowing when AI output is wrong, biased, or incomplete)\n• **Verification and sourcing** (which becomes more valuable as AI generates more content)\n• **Clear communication** (because prompting well is a form of clear writing and thinking that transfers everywhere)\n• **Ethical judgment** (because AI can optimize for many goals and deciding which goals to pursue requires human values)\n• **Adaptability** (because the specific tools will keep changing and building the habit of learning new tools quickly matters more than mastering today's tools)\n\nThe goal is not to compete with AI at what AI does best. It is to develop the judgment that tells AI what is worth doing.", "quiz": {"question": "Which skill becomes MORE valuable in an AI-augmented world?", "options": ["Memorizing large amounts of factual information", "Typing quickly", "Critically evaluating whether AI output is accurate and appropriate", "Avoiding AI tools entirely"], "correct": 2, "explanation": "As AI generates more content, the ability to critically evaluate that content (spotting errors, bias, and gaps) becomes a high-value human skill."}}, {"id": "creative-partner", "title": "AI as a Creative Partner", "content": "AI is increasingly being used as a genuine creative collaborator, not just a tool that executes instructions, but a partner that contributes ideas, variations, and perspectives.\n\nIn music production, AI can generate chord progressions, suggest arrangements, or produce stems that fit a given style. In writing, it can propose structural alternatives or develop secondary characters. In design, it can generate visual concepts from text descriptions. In each case, the human still drives the creative vision, AI expands the space of possibilities to explore.\n\nOne emerging example is the integration of frameworks like **Hermes and OpenClaw**, which give agents the ability to build context across sessions. In a music production workflow, such a system might remember that you prefer minor keys and tend to layer ambient textures before adding percussion, and begin offering suggestions that fit your established style without being asked.\n\nThe most effective creative use of AI tends to be iterative: generate, evaluate, refine, and repeat, using the AI as a sounding board that never runs out of ideas.", "quiz": {"question": "What is the primary advantage of an AI system with persistent creative memory?", "options": ["It generates higher quality text than standard models", "It costs less to run than stateless AI", "It can anticipate your needs and preferences based on past context", "It works without an internet connection"], "correct": 2, "explanation": "Persistent memory allows AI to move from reactive to proactive, building a model of your working style and contributing more meaningfully over time. The tradeoff is that more context stored means more privacy considerations."}}, {"id": "ai-personalization", "title": "AI Personalization and Memory", "content": "A new generation of AI tools can remember you across sessions. ChatGPT, Claude, Gemini, and others have added memory features that let them recall your preferences, past conversations, and working style, becoming more useful over time.\n\nThis is powerful, but it raises important questions:\n\n• **What is being stored?** Memory systems vary, some store explicit facts you share, others infer patterns from your behavior\n• **Where is it stored?** Typically on the AI provider's servers, subject to their privacy policy\n• **Who can access it?** Providers may use stored data to improve their models, depending on your settings\n• **Can you control it?** Yes, all major AI assistants allow you to view, edit, and delete memories. You can also disable memory entirely for sessions where you want privacy\n\nFor sensitive queries, personal medical questions, confidential work, private relationship matters, consider disabling memory or using a fresh private session. The convenience of a personalized AI comes with a corresponding responsibility to understand what that personalization costs.", "quiz": {"question": "What should you do before sharing sensitive personal information with an AI that has memory enabled?", "options": ["Nothing: AI memory is always private", "Check the provider's privacy policy and consider disabling memory for that session", "Share freely since AI cannot remember between sessions", "Only use AI tools that charge a fee"], "correct": 1, "explanation": "AI memory is stored on the provider's servers and subject to their policies. For sensitive queries, reviewing those policies or temporarily disabling memory is a reasonable precaution."}}]}, {"id": "said", "emoji": "📋", "title": "AI Use Disclosure", "color": "#A78BFA", "tagline": "Document your AI use professionally", "sections": [{"id": "said-intro", "title": "Why Formal Disclosure Matters", "content": "Transparent documentation of AI use is becoming a professional and academic expectation rather than just a courtesy. An AI use disclosure is a structured record documenting:\n\n• Which AI tools you used\n• What you used them for\n• How they contributed to your work\n• Your digital signature confirming ethical use\n\nThis goes beyond a footnote. It is a professional record of your AI workflow. As AI becomes more embedded in academic and professional life, the ability to articulate and document your AI use will be a valued skill.\n\nThink of it like a methods section in a research paper, not admitting wrongdoing, but demonstrating rigor and transparency. This practice was pioneered by the SAID tool developed at San Jose State University.", "quiz": {"question": "What is the purpose of a formal AI use disclosure?", "options": ["To get permission retroactively for AI use", "To document transparently how AI contributed to your work", "To prove you didn't use AI", "To share your AI conversations with your professor"], "correct": 1, "explanation": "Formal AI disclosure is about professional transparency: documenting what tools you used, how, and why. It demonstrates integrity and helps instructors understand your process."}}, {"id": "said-when", "title": "When and How to Disclose", "content": "You should disclose AI use in the following situations:\n\n• After completing any assignment where you used AI tools\n• When your instructor's syllabus mentions AI disclosure\n• When submitting work to conferences or journals\n• As a personal habit to build professional transparency practices\n\nBest practices include:\n• Being specific about what the AI did (brainstorming and drafting full paragraphs are very different uses)\n• Documenting as you go (it is easier to note AI use in the moment than to reconstruct it later)\n• Keeping your disclosure record, because you may be asked about your process weeks after submission. Save the completed form or certificate with your assignment files\n• Checking your institution's policies (some schools have their own required disclosure formats)\n\n**AI disclosure is now required on social media too.** This is important: Facebook, Instagram, and other Meta platforms have added mandatory labels for AI-generated content, particularly realistic images, video, and audio. YouTube requires similar disclosures for AI-generated content in videos. TikTok has introduced its own AI content labeling policy. These are not optional features. Platforms can remove content or suspend accounts for non-compliance. The fact that major social media companies are now enforcing AI disclosure requirements signals how seriously this is being taken. Transparency about AI use is becoming a standard expectation across academic, professional, and public settings.\n\nThe habit of documentation now prepares you for professional environments where AI audit trails are increasingly expected.", "quiz": {"question": "When is it best to document your AI use?", "options": ["Only when required by the instructor", "In the moment, as you use AI tools", "After you've submitted the assignment", "Never: AI use doesn't need documentation"], "correct": 1, "explanation": "Documenting as you go is far more accurate than reconstructing AI use after the fact. Good documentation habits now translate directly to professional practice."}}, {"id": "said-tool", "title": "AI Use Disclosure Form", "content": "__SAID__", "quiz": null}]}];
+const DISCIPLINES = {"general": {"label": "General / All Disciplines", "icon": "🎓", "color": "#4FFFB0", "promptExamples": [{"title": "Explain a concept", "prompt": "\"Explain [concept] to me as if I'm a first-year college student. Then give me a real-world example.\"", "tip": "Great for any topic you're struggling with."}, {"title": "Study quiz", "prompt": "\"Quiz me on [topic]. Ask one question at a time, give feedback after each answer, and tell me the correct answer if I'm wrong.\"", "tip": "Active recall is the most effective study technique."}, {"title": "Outline an essay", "prompt": "\"Help me outline an essay on [topic]. I want to argue [position]. Give me 3 main points with evidence suggestions.\"", "tip": "Use this to plan, not to write. The writing should be yours."}], "ethicsNote": "Always verify AI-generated facts against your textbook or library databases before submitting any work.", "integrityTip": "When in doubt about AI use on an assignment, email your instructor before submitting, not after."}, "english": {"label": "English Composition", "icon": "✍️", "color": "#7B61FF", "promptExamples": [{"title": "Brainstorm thesis ideas", "prompt": "\"I'm writing an essay about [topic] for an English Composition class. Help me brainstorm 5 possible thesis statements that take a clear, arguable position.\"", "tip": "Pick one and develop it yourself. The thesis should reflect your thinking."}, {"title": "Feedback on a paragraph", "prompt": "\"Here is a body paragraph from my essay: [paste paragraph]. Identify one strength and one specific weakness in the argument or evidence. Do NOT rewrite it for me.\"", "tip": "Ask for critique, not rewrites. You need to practice revision yourself."}, {"title": "Explain a writing concept", "prompt": "\"Explain the difference between a summary and an analysis in academic writing. Give me one example of each using the same source.\"", "tip": "Understanding the distinction is fundamental to college writing."}], "ethicsNote": "In English Composition, AI should support your writing process (brainstorming, feedback, grammar checks), not replace your voice or argument. Your instructor is evaluating your thinking.", "integrityTip": "Submitting AI-generated prose as your own in a writing class typically violates academic integrity policy, even if lightly edited. When in doubt, disclose."}, "humanities": {"label": "Humanities", "icon": "🏛️", "color": "#FFD166", "promptExamples": [{"title": "Analyze a primary source", "prompt": "\"Here is a primary source excerpt: [paste text]. Help me identify: 1) the author's main argument, 2) the historical context, and 3) two questions a historian might ask about this document.\"", "tip": "Use AI to scaffold your analysis, then write your interpretation in your own words."}, {"title": "Compare perspectives", "prompt": "\"Compare how [Thinker A] and [Thinker B] approached [philosophical/historical concept]. What are the key points of agreement and disagreement?\"", "tip": "Verify AI summaries against your course readings, as AI can oversimplify nuanced thinkers."}, {"title": "Essay argument check", "prompt": "\"Here is my argument: [paste your argument]. What are the strongest counterarguments someone might raise? I want to address them in my essay.\"", "tip": "Engaging with counterarguments strengthens humanities essays significantly."}], "ethicsNote": "Humanities disciplines value original interpretation. AI can help you understand context and compare ideas, but your analysis and voice must be your own.", "integrityTip": "If you use AI to help understand a text, that's research assistance. If you use AI to write your interpretation of that text, that is a different matter. Check your syllabus."}, "science": {"label": "General Science", "icon": "🔬", "color": "#06B6D4", "promptExamples": [{"title": "Explain a scientific concept", "prompt": "\"Explain [scientific concept] at an undergraduate level. Include: the core mechanism, a real-world application, and one common misconception.\"", "tip": "Always cross-check AI explanations against your textbook, as AI can confuse similar concepts."}, {"title": "Lab report structure", "prompt": "\"I'm writing a lab report on [experiment]. What should I include in the Methods section, and what's the difference between Results and Discussion?\"", "tip": "Use this to understand format. The actual content must come from your data."}, {"title": "Practice problems", "prompt": "\"Generate 3 practice problems on [topic] at an intermediate difficulty. After I attempt each one, give me feedback and show the correct solution.\"", "tip": "This is one of the highest-value uses of AI for STEM: instant, patient practice."}], "ethicsNote": "In science courses, data integrity is paramount. AI should never generate, modify, or 'clean' your experimental data. Use it to understand concepts, not to fabricate results.", "integrityTip": "Be especially careful with AI-generated statistics or citations in science. Always verify against peer-reviewed sources like PubMed or your library databases."}, "workforce": {"label": "Workforce / Career & Technical", "icon": "💼", "color": "#FF6B6B", "promptExamples": [{"title": "Professional communication", "prompt": "\"Help me write a professional email to [recipient] about [situation]. Keep it concise, respectful, and action-oriented. Here are the key points I want to make: [list your points].\"", "tip": "Review and personalize before sending, as AI emails can sound generic."}, {"title": "Resume bullet points", "prompt": "\"I did [describe your role/task] at [company/program]. Help me turn this into 2-3 strong resume bullet points using action verbs and quantifiable results where possible.\"", "tip": "Be specific with your input, as vague descriptions produce generic bullets."}, {"title": "Interview preparation", "prompt": "\"I'm interviewing for [job/program]. Ask me 5 common interview questions one at a time. After each answer I give, provide specific feedback on what was strong and what I could improve.\"", "tip": "Practice out loud, not just in writing. The AI is a rehearsal partner."}], "ethicsNote": "In professional settings, disclosing AI assistance on work products is increasingly expected. Building the habit now prepares you for workplace AI policies.", "integrityTip": "For certifications and licensure exams, using AI during practice is fine, but the real exam will not allow it. Make sure you can perform the skills independently."}};
+const GLOSSARY = {"LLM": "Short for Large Language Model, the AI engine powering assistants like ChatGPT and Claude.", "Large Language Model": "The AI engine trained on text that powers assistants like ChatGPT and Claude.", "token": "A chunk of text about ¾ of a word long, the basic unit an AI uses to read and write.", "context window": "How much text an AI can hold in memory at once. Older messages may be forgotten.", "hallucination": "When an AI makes something up and states it as fact.", "temperature": "Controls how random or predictable an AI's output is.", "agent": "An AI that can take actions and make decisions on its own, not just respond to questions.", "agentic AI": "AI that can plan and act across multiple steps without a human prompting each one.", "webhook": "A notification a system sends you automatically when something happens, rather than you asking for it.", "API": "A way for apps to talk to each other. When you prompt an AI, you are making an API call.", "fine-tuning": "Extra training applied to an AI model to specialize it for a specific task.", "prompt engineering": "The skill of writing clear, effective instructions to get better results from AI."};
+const LAB_MODES = [{"id": "free", "label": "Free Practice", "desc": "Chat about any AI topic"}, {"id": "critique", "label": "Prompt Critic", "desc": "Paste a prompt for improvement feedback"}, {"id": "socratic", "label": "Socratic Tutor", "desc": "AI guides you with questions, not answers"}];
+const SYSTEMS = {"free": "You are a helpful AI tutor for college students learning about AI literacy. Keep responses concise (under 150 words) and educational. Use clear examples.", "critique": "You are a prompt engineering coach. When the user shares a prompt, analyze it and give specific, actionable feedback: what's missing (context, specificity, format requirements, audience), and provide a rewritten improved version. Keep feedback structured and under 200 words.", "socratic": "You are a Socratic tutor. Instead of giving answers, ask thoughtful questions to help the user discover answers themselves. Ask one question at a time. When they answer, acknowledge what's right, gently correct what's off, and ask a follow-up. Keep responses brief."};
+const DOL_AREAS = [{"n": 1, "title": "Understand AI Principles", "blurb": "Understanding AI's core concepts, capabilities, and limitations, creating the foundation for effective use", "subs": [["Pattern recognition and probabilistic outputs", "AI generates responses by identifying statistical patterns in data, which can result in different outputs from the same input."], ["Capabilities and modalities", "Common capabilities include generating text, analyzing data, and recognizing images, across text, audio, or visual content."], ["Training and inference", "Training builds the model using large datasets, while inference is how the model generates outputs in real time applications."], ["Hallucinations and accuracy limits", "AI can produce confident but incorrect outputs, making it critical to verify results and avoid overreliance."], ["Human design and oversight", "Every AI system reflects human decisions about data, goals, and parameters. Users must understand where human judgment is still essential."]]}, {"n": 2, "title": "Explore AI Uses", "blurb": "Directly exploring different AI tools and relevant use cases, and how AI can complement human expertise", "subs": [["Productivity tools", "Drafting written documents, creating draft presentation outlines, analyzing reports."], ["Information support", "Answering questions, surfacing background information, creating tailored learning content."], ["Creative assistance", "Initial drafts of marketing copy, naming ideas, graphic options, or other creative assets to refine."], ["Task-specific applications", "Writing code snippets, transcribing audio, automating data entry, organizing complex schedules."], ["Decision-support systems", "Recommendations, risk assessments, or forecasts that inform and augment human decision making."]]}, {"n": 3, "title": "Direct AI Effectively", "blurb": "Understanding how to provide the right context to AI and how to create clear prompts that produce effective outputs", "subs": [["Contextual framing", "Background information, intended audience, tone, or specific goals."], ["Prompting techniques", "Structuring prompts clearly, step by step instructions, specifying formats or outputs."], ["Supplying relevant input data", "When and how to include the most relevant data, supporting materials, or examples."], ["Iterating on outputs", "Treating AI interaction as an ongoing process, with follow up prompts to clarify, refine, or reframe."], ["Avoiding vague or misleading prompts", "Recognizing how prompt clarity and word choice affect outcomes."]]}, {"n": 4, "title": "Evaluate AI Outputs", "blurb": "Assessing AI-generated results for accuracy and relevance, and understanding how to iterate on AI outputs", "subs": [["Verifying factual accuracy", "Cross-check outputs against trusted sources. Identify false claims, outdated references, and fabricated content."], ["Assessing completeness and clarity", "Outputs should fully address the task and be clear, actionable, and usable for the intended audience."], ["Spotting gaps or logical errors", "Missing steps, flawed logic, and faulty assumptions."], ["Aligning with strategic intent", "Whether the output achieves the desired goal, supports the right message, and is fit for purpose."], ["Applying human judgment", "Layering in your own expertise, context, and discretion when deciding how to interpret, use, or revise AI-generated content."]]}, {"n": 5, "title": "Use AI Responsibly", "blurb": "Using AI in ethical and secure ways, protecting critical information, and ensuring accountability for outcomes", "subs": [["Protecting sensitive information", "What types of data should not be entered into AI tools, and preventing accidental disclosure of confidential information."], ["Following workplace policies and rules", "Organizational policies around AI use, including guidance for specific tools or contexts. For students, that means course and institution AI policies."], ["Avoiding misuse or harm", "Plagiarism, impersonation, or harm, and knowing how to report issues."], ["Managing context-specific risks", "Risk varies across tasks, audiences, and sectors. Higher stakes settings deserve greater scrutiny."], ["Maintaining accountability", "Users remain responsible for decisions and outputs produced with AI tools. Do not treat AI responses as final or authoritative without review."]]}];
+const DOL_PRINCIPLES = [["Enable Experiential Learning", "Delivering AI literacy through practical, hands-on experiences that allow AI skills to be practiced in real world situations."], ["Embed Learning in Context", "Integrating into existing processes and in the context of the industry or characteristics that make it most actionable."], ["Build Complementary Human Skills", "Using AI to augment human skills such as judgment, creativity, communication, and problem solving."], ["Address Prerequisites to AI Literacy", "Addressing barriers to participation and success with AI literacy, including digital literacy and broadband access."], ["Create Pathways for Continued Learning", "Providing structured routes to progress to more advanced, specialized AI skills and AI-related occupations."], ["Prepare Enabling Roles", "Equipping managers, counselors, and others who play a supportive role in a participant's AI learning. In college, that means faculty and advisors."], ["Design for Agility", "Ensuring there are proactive, built-in mechanisms to rapidly update content and delivery as AI capabilities evolve."]];
+const DOL_MAPPING = [["How AI Works", "1. Understand AI Principles"], ["What AI Gets Wrong", "1. Understand AI Principles (hallucinations and accuracy limits) and 4. Evaluate AI Outputs"], ["Prompt Engineering", "3. Direct AI Effectively. The Live Practice Lab is the tutorial's hands-on expression of Enable Experiential Learning."], ["Ethics and Integrity", "5. Use AI Responsibly"], ["AI for Learning", "2. Explore AI Uses and 3. Direct AI Effectively"], ["AI Use Disclosure", "5. Use AI Responsibly (following policies, maintaining accountability) and 4. Evaluate AI Outputs (aligning with intent, applying human judgment)"]];
+const EXPLORE_USES = [["Productivity tools", "Drafting, outlining, and summarizing. Student example: ask AI to turn your messy lecture notes into a clean outline, then check every point against your notes before you trust it."], ["Information support", "Questions, background, and tailored explanations. Student example: ask for background on a topic before you read the assigned chapter, so the reading lands faster."], ["Creative assistance", "First drafts of copy, names, and visual ideas to refine. Student example: brainstorm ten titles for your class project, pick one, and make it yours."], ["Task-specific applications", "Code snippets, transcription, data entry, and scheduling. Student example: ask AI to help organize your study schedule around your work shifts, then adjust it yourself."], ["Decision-support systems", "Recommendations, risk assessments, and forecasts that inform a human decision. Student example: compare two approaches to a lab report structure and decide which fits your data better. The decision stays yours."]];
+const EMPTY_STATE = {
+  free: "Ask me anything about AI, prompting, ethics, or how to use AI for your studies.",
+  critique: "Paste a prompt you have written and I will help you improve it.",
+  socratic: "Ask me about any AI or technology concept and I will guide you to the answer."
+};
+const FEEDBACK_SYSTEM = "You are a supportive AI literacy educator giving personalized feedback to a college student. Be encouraging, specific, and practical. Never use bullet points, write in flowing paragraphs.";
+
+let state = load();
+let view = {name:"home"};
+let activeModule = 0, sectionIdx = 0;
+let lab = {mode:"free", messages:[], thinking:false};
+let said = null;
+let quizSel = {}, quizDone = {};
+let certName = "";
+
+function load(){
+  try{ const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){ const d = JSON.parse(raw);
+      return {progress:d.progress||{}, notes:d.notes||{}, missed:d.missed||{},
+              feedback:d.feedback||{}, quizAnswers:d.quizAnswers||{}}; } }catch(e){}
+  return {progress:{}, notes:{}, missed:{}, feedback:{}, quizAnswers:{}};
+}
+function save(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+  const f = document.getElementById("savedFlag");
+  if(f){ f.textContent = "saved!"; setTimeout(()=>{ f.textContent=""; }, 2000); }
+}
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function totalSections(){ return MODULES.reduce((n,m)=>n+m.sections.length,0); }
+function doneCount(){ return MODULES.reduce((n,m)=>n+(state.progress[m.id]||[]).length,0); }
+function isDone(mid,sid){ return (state.progress[mid]||[]).indexOf(sid) >= 0; }
+function missedCount(mid){ const m = MODULES.find(x=>x.id===mid);
+  return m.sections.filter(s=>state.missed[s.id]).length; }
+function completeSection(mid,sid,wasCorrect){
+  const arr = state.progress[mid] || (state.progress[mid]=[]);
+  const first = arr.indexOf(sid) < 0;
+  if(first){ arr.push(sid); save(); pingAnalytics("section_complete",{moduleId:mid,sectionId:sid,wasCorrect:!!wasCorrect}); }
+}
+function pingAnalytics(event,data){
+  try{ fetch(WORKER_ANALYTICS_URL,{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(Object.assign({event:event,ts:Date.now()},data||{}))}).catch(()=>{}); }catch(e){}
+}
+async function callClaude(messages,systemPrompt){
+  const trimmed = messages.slice(-4);
+  for(let attempt=0; attempt<2; attempt++){
+    const ctrl = new AbortController();
+    const timer = setTimeout(function(){ ctrl.abort(); }, 25000);
+    try{
+      const resp = await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({system:systemPrompt,messages:trimmed}), signal:ctrl.signal});
+      clearTimeout(timer);
+      if(!resp.ok) throw new Error("HTTP "+resp.status);
+      const data = await resp.json();
+      return (data.content && data.content[0] && data.content[0].text) || "Sorry, I could not generate a response.";
+    }catch(err){
+      clearTimeout(timer);
+      if(attempt===1){
+        return "Connection error ("+err.message+"). The AI lab requires the Cloudflare Worker. Use Skip to continue.";
+      }
+    }
+  }
+}
+function go(v){ view = v; window.scrollTo(0,0); render(); }
+function openModule(i){ activeModule=i; sectionIdx=0; pingAnalytics("module_open",{moduleId:MODULES[i].id}); go({name:"module"}); }
+function openSection(i){ sectionIdx=i; go({name:"module"}); }
+
+/* Headings use the main-site Archivo style; no hand-lettered jitter. */
+function scribbleize(){}
+
+const GLOSS_TERMS = Object.keys(GLOSSARY).sort(function(a,b){ return b.length-a.length; });
+function renderBody(text){
+  let t = text, placeholders = [];
+  GLOSS_TERMS.forEach(function(term){
+    const re = new RegExp("\\b"+term.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i");
+    const m = t.match(re);
+    if(m){
+      const idx = placeholders.length;
+      placeholders.push({term:m[0], def:GLOSSARY[term]});
+      t = t.replace(re, "\u0001"+idx+"\u0002");
+    }
+  });
+  const blocks = t.split(/\n\n+/);
+  let outHtml = "";
+  blocks.forEach(function(block){
+    const lines = block.split("\n").filter(function(l){ return l.trim()!==""; });
+    if(!lines.length) return;
+    let i = 0;
+    while(i < lines.length){
+      const t = lines[i].trim();
+      if(t.indexOf("\u2022 ")===0){
+        let items = [];
+        while(i<lines.length && lines[i].trim().indexOf("\u2022 ")===0){ items.push(lines[i].trim().slice(2)); i++; }
+        outHtml += "<ul>"+items.map(function(x){ return "<li>"+inline(x)+"</li>"; }).join("")+"</ul>";
+      } else if(/^\d+\.\s/.test(t)){
+        let items = [];
+        while(i<lines.length && /^\d+\.\s/.test(lines[i].trim())){ items.push(lines[i].trim().replace(/^\d+\.\s/,"")); i++; }
+        outHtml += "<ol>"+items.map(function(x){ return "<li>"+inline(x)+"</li>"; }).join("")+"</ol>";
+      } else {
+        let paras = [];
+        while(i<lines.length && lines[i].trim().indexOf("\u2022 ")!==0 && !/^\d+\.\s/.test(lines[i].trim())){ paras.push(lines[i]); i++; }
+        outHtml += "<p>"+paras.map(inline).join("<br>")+"</p>";
+      }
+    }
+  });
+  placeholders.forEach(function(p,i){
+    const span = '<span class="gloss" tabindex="0" role="definition" aria-label="'+esc(p.term+": "+p.def)+'">'+esc(p.term)+'<span class="tip">'+esc(p.def)+'</span></span>';
+    outHtml = outHtml.split("\u0001"+i+"\u0002").join(span);
+  });
+  return outHtml;
+}
+function inline(s){
+  let h = esc(s);
+  h = h.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  h = h.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  h = h.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  return h;
+}
+function arrowSvg(){ return '<svg width="60" height="30" viewBox="0 0 60 30" aria-hidden="true" style="vertical-align:middle"><path d="M2 15 C 18 10, 34 20, 48 13 M 42 6 L 50 13 L 41 20" fill="none" stroke="#111" stroke-width="2"/></svg>'; }
+function starSvg(){ return '<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2 L15 10 L23 10 L17 15 L19 23 L13 18 L7 23 L9 15 L3 10 L11 10 Z" fill="#ffb224" stroke="#111" stroke-width="1.6"/></svg>'; }
+
+function homeHtml(){
+  const done = doneCount(), total = totalSections(), pct = total? Math.round(done/total*100):0;
+  let cards = "";
+  MODULES.forEach(function(m,i){
+    const d = (state.progress[m.id]||[]).length, n = m.sections.length, mc = missedCount(m.id);
+    const mp = n? Math.round(d/n*100):0;
+    const status = d===0 ? "Not started" : (d===n ? "Complete" : mp+"% complete");
+    cards += '<button class="module-card" data-module="'+i+'">'
+      + '<span class="num'+(d===n?" teal":"")+'">'+(i+1)+'</span>'
+      + '<span><span style="font-size:26px">'+esc(m.emoji)+'</span> <h3 style="display:inline">'+esc(m.title)+'</h3>'
+      + '<div class="tag">'+esc(m.tagline)+'</div>'
+      + '<div class="bar'+(d===n?"":" amberbar")+'"><span style="width:'+mp+'%"></span></div>'
+      + '<div class="small">'+status+' ('+d+'/'+n+' sections)'+(mc? ' * '+mc+' missed question'+(mc>1?'s':'') : '')+'</div></span></button>';
+  });
+  return ''
+  + '<section class="hero"><p class="eyebrow">* AI Literacy for College Students *</p>'
+  + '<h1 class="scribble">Think Critically. Use AI Wisely.</h1>'
+  + '<p class="sub">Six interactive modules covering how AI works, what it gets wrong, how to prompt it, the ethics of using it, how to study with it, and how to disclose your AI use.</p>'
+  + '<p><span class="sticker">version 2!</span> <span class="sticker teal">now with the DOL framework</span></p>'
+  + '<p class="small hand">* a correction, left in on purpose: the old stats said 18 sections and 16 quizzes. The real count is 22 sections and 20 quizzes. Fixed below.</p>'
+  + (done>0 ? '<div class="panel"><b>'+pct+'%</b> complete, '+done+'/'+total+' sections. '+(pct===100?'All modules complete!':'Keep going.')+'</div>' : '')
+  + '</section>'
+  + '<div class="panel tilt-l"><h2 class="scribble">Start with the map</h2>'
+  + '<p>The U.S. Department of Labor published an AI Literacy Framework in February 2026. It names five content areas and seven delivery principles. This tutorial is aligned with it, and the map below shows exactly how.</p>'
+  + '<div class="btnrow"><button class="btn primary" data-nav="framework">Read the framework map ' + arrowSvg() + '</button>'
+  + '<button class="btn" data-nav="explore">Explore AI uses</button></div>'
+  + '<p class="small">Aligned with the U.S. Department of Labor AI Literacy Framework (Training and Employment Notice 07-25, February 13, 2026). Alignment noted November 2026. Not certified or endorsed by the Department of Labor.</p></div>'
+  + '<div class="panel"><h2 class="scribble">Before you start</h2>'
+  + '<p>A quick check, so nobody starts behind:</p><ul>'
+  + '<li>You need a device and an internet connection. A phone works fine. The tutorial is mobile friendly.</li>'
+  + '<li>You need an AI assistant account for the Live Practice Lab (ChatGPT, Claude, Gemini, or similar). The lab itself runs through a small proxy, and no API key is ever shown on this page.</li>'
+  + '<li>Do not paste personal, medical, or confidential information into any AI tool, including the lab. Use class examples instead.</li>'
+  + '<li>Different starting points are normal. If a term is new, tap it. Glossary words are underlined with dashes, and the full glossary lives under [ glossary ].</li>'
+  + '</ul></div>'
+  + '<h2 class="scribble">The six modules</h2>' + cards
+  + '<div id="disciplineBox"></div>'
+  + '<div class="panel tilt-r"><h2 class="scribble">About this tutorial</h2>'
+  + '<p>Designed using best practices from leading university AI literacy programs, including UMD, Auburn, The Citadel, Elon, and the Harvard AI Pedagogy Project, and integrates an AI use disclosure tool inspired by San Jose State University. Built to stay relevant: the core skills outlast any specific tool.</p>'
+  + '<p>Your progress, notes, and feedback are automatically saved in your browser. Use the My Progress page to generate a summary you can email to yourself.</p>'
+  + '<p>Developed by Chad Mairn with AI assistance from Claude (Anthropic)</p>'
+  + '<p><b>6 Modules * 22 Sections * 20 Quizzes * 1 Live AI Lab * 1 Disclosure Tool</b></p>'
+  + '<p><button class="btn" id="clearData">Clear saved data</button></p>'
+  + '<p class="small">Your progress saves automatically in this browser. On a shared or public computer, use Clear saved data when you are done.</p></div>'
+  + '<div class="panel"><h2 class="scribble">Where to go next</h2>'
+  + '<p>AI literacy is a starting point, not a one time event. When you finish the six modules, keep going:</p><ul>'
+  + '<li>Practice prompting on real coursework, an essay outline, a lab report, a discussion post, a resume.</li>'
+  + '<li>Learn how data is handled: what a tool stores, what it trains on, and how to check.</li>'
+  + '<li>Look at AI-related career paths: AI product specialist, prompt engineer, data analyst, and more. The framework calls these stackable next steps.</li>'
+  + '<li>Come back when tools change. This tutorial is built in modules on purpose, so single sections can be refreshed without rewriting the whole thing.</li>'
+  + '</ul></div>';
+}
+function disciplineHtml(key){
+  const d = DISCIPLINES[key];
+  let ex = "";
+  d.promptExamples.forEach(function(p){
+    ex += '<div class="panel"><b>'+esc(p.title)+'</b><p class="mono" style="font-size:15px">'+esc(p.prompt)+'</p><p class="small">* '+esc(p.tip)+'</p></div>';
+  });
+  return '<h2 class="scribble">'+esc(d.label)+': Contextualized Content</h2>'
+    + '<h3 class="scribble">Prompt Examples for Your Field</h3>' + ex
+    + '<div class="callout"><b>Ethics note for '+esc(d.label)+'</b><p>'+esc(d.ethicsNote)+'</p></div>'
+    + '<div class="callout"><b>Integrity tip</b><p>'+esc(d.integrityTip)+'</p></div>';
+}
+function frameworkHtml(){
+  let areas = "";
+  DOL_AREAS.forEach(function(a){
+    let subs = "<ul>" + a.subs.map(function(s){ return "<li><b>"+esc(s[0])+"</b>: "+esc(s[1])+"</li>"; }).join("") + "</ul>";
+    areas += '<div class="panel"><p><span class="num '+(a.n%2? 'amber':'teal')+'">'+a.n+'</span> '
+      + '<b class="biglabel">'+esc(a.title)+'</b></p>'
+      + '<p>'+esc(a.blurb)+'.</p>' + subs + '</div>';
+  });
+  let pr = "<ol>" + DOL_PRINCIPLES.map(function(p){ return "<li><b>"+esc(p[0])+"</b>: "+esc(p[1])+"</li>"; }).join("") + "</ol>";
+  let map = '<table class="map"><tr><th>Tutorial module</th><th>DOL content area</th></tr>'
+    + DOL_MAPPING.map(function(r){ return "<tr><td><b>"+esc(r[0])+"</b></td><td>"+esc(r[1])+"</td></tr>"; }).join("") + "</table>";
+  return '<p class="eyebrow" style="font-weight:700">* the map *</p>'
+  + '<h1 class="scribble">The DOL AI Literacy Framework</h1>'
+  + '<div class="callout quote"><p>"A foundational set of competencies that enable individuals to use and evaluate AI technologies responsibly, with a primary focus on generative AI, which is increasingly central to the modern workplace."</p>'
+  + '<p class="small">U.S. Department of Labor, AI Literacy Framework (Training and Employment Notice 07-25), February 13, 2026. The framework puts it this way: literacy here means "a foundational level of knowledge and skill that all workers and students should have as AI becomes embedded across the economy."</p></div>'
+  + '<p>The framework is <b>voluntary guidance, not a mandate</b>. It creates no new requirements for students, workers, or schools. It is a shared vocabulary for program design and for judging good AI literacy content. The Department of Labor does not certify courses against it, so this tutorial says "aligned with," never "certified" or "endorsed." The framework is also a living document that will evolve as tools and the labor market change, and this tutorial is built to be updated the same way.</p>'
+  + '<p class="small quote">"The Department of Labor is committed to making sure all American workers are able to share in the prosperity that AI will create for our economy." Secretary of Labor Lori Chavez-DeRemer, February 13, 2026.</p>'
+  + '<h2 class="scribble">Five content areas</h2>' + areas
+  + '<h2 class="scribble">Seven delivery principles</h2><p>These are the "how." They shaped how this tutorial is built, especially the hands-on lab and the real coursework examples.</p>' + pr
+  + '<h2 class="scribble">How this tutorial maps to the framework</h2>' + map
+  + '<div class="btnrow"><button class="btn primary" data-nav="home">Back to the modules</button></div>';
+}
+function exploreHtml(){
+  let items = EXPLORE_USES.map(function(u){
+    return '<div class="panel"><h3 class="scribble">'+esc(u[0])+'</h3><p>'+esc(u[1])+'</p></div>';
+  }).join("");
+  return '<p class="eyebrow" style="font-weight:700">* DOL content area 2 *</p>'
+  + '<h1 class="scribble">Explore AI Uses</h1>'
+  + '<p>AI shows up in more places than studying. The framework asks you to explore real uses, build familiarity, and build judgment about when AI helps and where human input stays essential. Try each one with a real task, then compare your result with a human version. That side by side check is the point.</p>'
+  + items
+  + '<div class="callout"><b>Try it, then compare.</b><p>For each use above, do it once with AI and once without. Keep whichever result is better, and note what the AI missed. That comparison is the skill.</p></div>'
+  + '<div class="btnrow"><button class="btn primary" data-nav="home">Back to the modules</button></div>';
+}
+function facultyHtml(){
+  return '<p class="eyebrow" style="font-weight:700">* for instructors *</p>'
+  + '<h1 class="scribble">A Note for Faculty</h1>'
+  + '<p>This tutorial is built to drop into a course as-is. Assign one module at a time, in order, or assign a single module where it fits your syllabus. Each module ends with a summary page where students can generate AI feedback on their notes and a printable certificate of completion.</p>'
+  + '<ul><li><b>Module 1 and 2</b> fit a first week on how the tools work and where they fail.</li>'
+  + '<li><b>Module 3</b> pairs well with any writing or research assignment. The Live Practice Lab gives students hands-on prompting practice with live feedback.</li>'
+  + '<li><b>Module 4</b> is the place to state your own AI policy out loud. Students are told here that silence is not permission.</li>'
+  + '<li><b>Module 6</b> gives students a structured disclosure form, inspired by the SAID tool at San Jose State University, and a printable disclosure certificate to file with an assignment.</li></ul>'
+  + '<p>Student progress, notes, and feedback are stored only in the browser, under the key ai-literacy-v2. Nothing is sent to a server except anonymous analytics pings and the lab chats themselves, which go through the Cloudflare Worker proxy for this tutorial. Ask students to use the My Progress printout if you want a record of their work.</p>'
+  + '<p>If you teach with this tutorial, tell your students your AI policy in writing, show them the disclosure form before the first assignment that allows AI, and revisit the policy when tools change. That is the prepare enabling roles principle in plain language: the people around the learner need support too.</p>'
+  + '<div class="btnrow"><button class="btn primary" data-nav="home">Back to the modules</button></div>';
+}
+function glossaryHtml(){
+  const items = Object.keys(GLOSSARY).map(function(t){
+    return '<div class="panel"><b class="biglabel">'+esc(t)+'</b><p>'+esc(GLOSSARY[t])+'</p></div>';
+  }).join("");
+  return '<p class="eyebrow" style="font-weight:700">* words to know *</p>'
+  + '<h1 class="scribble">Glossary</h1>'
+  + '<p>Twelve terms. Glossary words are also underlined with dashes inside the lessons, tap one to see its definition.</p>' + items
+  + '<div class="btnrow"><button class="btn primary" data-nav="home">Back to the modules</button></div>';
+}
+
+function moduleHtml(){
+  const m = MODULES[activeModule];
+  const d = (state.progress[m.id]||[]).length, n = m.sections.length;
+  let pills = "";
+  m.sections.forEach(function(s,i){
+    const cls = "pill"+(isDone(m.id,s.id)?" done":"")+(state.missed[s.id]?" missed":"")+(i===sectionIdx?" current":"");
+    pills += '<button class="'+cls+'" data-section="'+i+'">'+(isDone(m.id,s.id)?"&#10003; ":"")+(state.missed[s.id]?"&#9888; ":"")+esc(s.title)+'</button>';
+  });
+  const sec = m.sections[sectionIdx];
+  let body = "";
+  if(sec.content === "__INTERACTIVE__") body = labHtml();
+  else if(sec.content === "__SAID__") body = saidHtml();
+  else body = renderBody(sec.content) + quizHtml(m, sec) + notesHtml(sec);
+  const allDone = d === n;
+  return '<p><button class="btn" data-nav="home">&larr; Back to Modules</button></p>'
+  + '<p class="eyebrow" style="font-weight:700">* module '+(activeModule+1)+' of 6 *</p>'
+  + '<h1 class="scribble">'+esc(m.emoji)+' '+esc(m.title)+'</h1>'
+  + '<p class="sub">'+esc(m.tagline)+'</p>'
+  + '<div class="bar"><span style="width:'+(n?Math.round(d/n*100):0)+'%"></span></div>'
+  + '<p>'+d+'/'+n+' sections complete'+(missedCount(m.id)? ' * '+missedCount(m.id)+' missed question'+(missedCount(m.id)>1?'s':'') : ' * all questions answered correctly')+'</p>'
+  + '<div>'+pills+'</div>'
+  + '<div class="panel"><h2 class="scribble">'+esc(sec.title)+'</h2>' + body + '</div>'
+  + '<div class="btnrow">'
+  + (sectionIdx>0 ? '<button class="btn" id="prevSec">&larr; Previous</button>' : '')
+  + (sectionIdx<n-1 ? '<button class="btn primary" id="nextSec">Next &rarr;</button>' : '<button class="btn" data-nav="home">&larr; Back to Modules</button>')
+  + '</div>'
+  + (allDone ? '<button class="btn primary" id="toSummary" style="width:100%">Summary and Certificate &rarr;</button>' : '');
+}
+function quizHtml(m, sec){
+  const q = sec.quiz; if(!q) return "";
+  const savedAns = state.quizAnswers[sec.id];
+  const sel = (quizSel[sec.id]!==undefined)? quizSel[sec.id] : savedAns;
+  const submitted = (quizDone[sec.id]!==undefined)? quizDone[sec.id] : (savedAns!==undefined);
+  let opts = "";
+  q.options.forEach(function(opt,i){
+    let cls = "opt";
+    if(sel===i) cls += " sel";
+    if(submitted){
+      if(i===q.correct) cls += " correct";
+      else if(sel===i) cls += " wrong";
+    }
+    opts += '<button class="'+cls+'" data-opt="'+i+'" '+(submitted?'disabled':'')+'>'+String.fromCharCode(65+i)+': '+esc(opt)
+      + (submitted && i===q.correct ? ' (correct answer)' : '') + (submitted && sel===i && i!==q.correct ? ' (incorrect)' : '') + '</button>';
+  });
+  let fb = "";
+  if(submitted){
+    const ok = sel===q.correct;
+    fb = '<div class="feedback '+(ok?'good':'')+'" role="alert" aria-live="polite"><b>'+(ok?'Correct!':'Not quite, but your progress has been saved.')+'</b><p>'+esc(q.explanation)+'</p>'
+      + (!ok? '<button class="btn" id="retryQuiz">Try again</button>' : '') + '</div>';
+  }
+  return '<fieldset class="quiz"><legend>Quick Check</legend><p class="q">'+esc(q.question)+'</p>'
+    + opts
+    + '<div class="btnrow"><button class="btn primary" id="submitQuiz" '+(sel===undefined||submitted?'disabled':'')+'>Submit Answer</button></div>'
+    + fb + '</fieldset>';
+}
+function notesHtml(sec){
+  const val = state.notes[sec.id] || "";
+  return '<label for="notes-'+esc(sec.id)+'">Your Notes</label>'
+    + '<textarea id="notes-'+esc(sec.id)+'" data-notes="'+esc(sec.id)+'" placeholder="Write the key idea in your own words...">'+esc(val)+'</textarea>';
+}
+function labHtml(){
+  let modes = "";
+  LAB_MODES.forEach(function(md){
+    modes += '<button class="btn modebtn'+(lab.mode===md.id?' on':'')+'" data-labmode="'+md.id+'">'+esc(md.label)+'<br><span class="small">'+esc(md.desc)+'</span></button>';
+  });
+  let chat = "";
+  if(!lab.messages.length) chat = '<p class="small">'+esc(EMPTY_STATE[lab.mode])+'</p>';
+  lab.messages.forEach(function(msg){
+    chat += '<div class="msg '+msg.role+'"><span class="bubble2">'+esc(msg.content)+'</span></div>';
+  });
+  if(lab.thinking) chat += '<div class="msg assistant"><span class="bubble2">AI is thinking...</span></div>';
+  return '<p>Choose a practice mode:</p><div>'+modes+'</div>'
+  + '<div class="chat" role="log" aria-live="polite">'+chat+'</div>'
+  + '<label for="labInput">Your message</label>'
+  + '<textarea id="labInput" placeholder="Type here. Enter to send, Shift+Enter for a new line."></textarea>'
+  + '<div class="btnrow"><button class="btn primary" id="labSend">Send</button>'
+  + '<button class="btn" id="labDone">I tried it &#10003;</button>'
+  + '<button class="btn" id="labSkip">Skip for now &rarr;</button></div>'
+  + '<p class="small">The lab requires the Cloudflare Worker to be set up. Skip if it is not working yet. Your chat is not saved.</p>';
+}
+function saidHtml(){
+  if(!said) said = {name:"",course:"",assignment:"",instructor:"",toolName:"",toolType:"",purposes:[],context:"",signature:"",confirm:false,submitted:false};
+  if(said.submitted){
+    return '<div class="panel" style="filter:none"><h3 class="scribble">Disclosure Submitted</h3>'
+      + '<p>Your AI use has been documented for '+esc(said.assignment)+'.</p>'
+      + '<div class="btnrow"><button class="btn primary" id="saidPrint">Print Certificate</button>'
+      + '<button class="btn" id="saidNew">New Disclosure</button></div></div>';
+  }
+  const purposes = ["Brainstorming ideas","Drafting content","Editing and proofreading","Summarizing sources","Generating code","Translating content","Creating outlines","Answering questions"];
+  let chips = "";
+  purposes.forEach(function(p){
+    chips += '<button type="button" class="chip'+(said.purposes.indexOf(p)>=0?' on':'')+'" data-purpose="'+esc(p)+'">'+esc(p)+'</button>';
+  });
+  const canSubmit = said.name && said.assignment && said.course && said.instructor && said.toolName && said.purposes.length && said.signature && said.confirm;
+  return '<div class="panel" style="filter:none"><h3 class="scribble">AI Use Disclosure Form</h3>'
+  + '<p>Document your AI tool usage for an academic assignment and generate a formal disclosure certificate. Inspired by the SAID tool developed at San Jose State University. (<a href="https://the-said.pages.dev/" target="_blank" rel="noopener">the-said.pages.dev</a>)</p></div>'
+  + '<label>Full Name *</label><input type="text" data-said="name" value="'+esc(said.name)+'" placeholder="First Last">'
+  + '<label>Course Code *</label><input type="text" data-said="course" value="'+esc(said.course)+'" placeholder="e.g. LIB 101">'
+  + '<label>Assignment Title *</label><input type="text" data-said="assignment" value="'+esc(said.assignment)+'" placeholder="Assignment name">'
+  + '<label>Instructor Name *</label><input type="text" data-said="instructor" value="'+esc(said.instructor)+'" placeholder="Prof. Smith">'
+  + '<label>Tool Name *</label><select data-said="toolName"><option value="">Choose a tool</option>'
+  + ["ChatGPT","Claude","Gemini","Microsoft Copilot","Perplexity","Other"].map(function(t){ return '<option'+(said.toolName===t?' selected':'')+'>'+t+'</option>'; }).join("") + '</select>'
+  + '<label>AI Type *</label><select data-said="toolType"><option value="">Choose a type</option>'
+  + ["Text generation","Image generation","Code generation","Research assistance","Summarization","Other"].map(function(t){ return '<option'+(said.toolType===t?' selected':'')+'>'+t+'</option>'; }).join("") + '</select>'
+  + '<label>How did you use AI? * (select all that apply)</label><div>'+chips+'</div>'
+  + '<label>Additional Context</label><textarea data-said="context" placeholder="e.g. I used ChatGPT to brainstorm counterarguments, then rewrote everything in my own words...">'+esc(said.context)+'</textarea>'
+  + "<p><b>Declaration and Signature</b></p><p>I confirm that all AI tools listed above were used ethically and in compliance with my institution's academic integrity policy. I understand this declaration will be included with my submission.</p>"
+  + '<label>Digital Signature (type your full name) *</label><input type="text" data-said="signature" value="'+esc(said.signature)+'" placeholder="Your full name" style="font-style:italic">'
+  + '<p><label style="display:inline"><input type="checkbox" data-said="confirm" '+(said.confirm?'checked':'')+'> I confirm this is my digital signature and all information provided is accurate and complete.</label></p>'
+  + '<div class="btnrow"><button class="btn primary" id="saidSubmit" '+(canSubmit?'':'disabled')+'>Generate Disclosure Certificate</button></div>'
+  + '<p class="small">Disclosure form inspired by the SAID tool (Student AI Disclosure) developed at San Jose State University.</p>';
+}
+function summaryHtml(){
+  const m = MODULES[activeModule];
+  let notes = "";
+  m.sections.forEach(function(s){
+    notes += '<p><b>'+esc(s.title)+':</b> '+esc(state.notes[s.id] || "No notes were taken for this section.")+'</p>';
+  });
+  const fb = state.feedback[m.id] || "";
+  const mc = missedCount(m.id);
+  return '<p><button class="btn" data-nav="home">&larr; Back to Modules</button></p>'
+  + '<h1 class="scribble">Module Complete!</h1>'
+  + '<h2 class="scribble">'+esc(m.emoji)+' '+esc(m.title)+'</h2>'
+  + (mc? '<div class="callout"><b>'+mc+' missed question'+(mc>1?'s':'')+'.</b><p>Consider revisiting those sections before moving on. The correct answers and explanations are shown after each question.</p></div>' : '<p>All questions answered correctly. Nice work.</p>')
+  + '<h3 class="scribble">Your notes</h3>' + notes
+  + '<h3 class="scribble">Get Personalized Feedback</h3>'
+  + '<label for="fbName">Your first name</label><input type="text" id="fbName" value="'+esc(certName)+'" placeholder="Your first name">'
+  + '<div class="btnrow"><button class="btn primary" id="genFeedback">Generate Feedback</button></div>'
+  + '<div id="fbOut">'+(fb? '<div class="callout"><p>'+esc(fb)+'</p></div>' : '')+'</div>'
+  + '<div class="btnrow"><button class="btn primary" id="genCert">Generate Certificate</button>'
+  + '<button class="btn" data-nav="home">Back to Modules</button></div>';
+}
+function progressHtml(){
+  const done = doneCount(), total = totalSections(), pct = total? Math.round(done/total*100):0;
+  const missedTotal = MODULES.reduce(function(n,m){ return n+missedCount(m.id); },0);
+  const modsDone = MODULES.filter(function(m){ return (state.progress[m.id]||[]).length===m.sections.length; }).length;
+  let rows = "";
+  MODULES.forEach(function(m){
+    const d = (state.progress[m.id]||[]).length, n = m.sections.length;
+    let inner = "";
+    m.sections.forEach(function(s){
+      const ans = state.quizAnswers[s.id];
+      inner += '<p><b>'+esc(s.title)+':</b> '+(isDone(m.id,s.id)?'done':'not done')
+        + (s.quiz && ans!==undefined ? ' * your answer: '+esc(s.quiz.options[ans])+(ans===s.quiz.correct?' (correct)':' (correct answer: '+esc(s.quiz.options[s.quiz.correct])+')')+' * '+esc(s.quiz.explanation) : '')
+        + (state.notes[s.id]? ' * notes: '+esc(state.notes[s.id]) : '') + '</p>';
+    });
+    if(state.feedback[m.id]) inner += '<p><b>AI feedback:</b> '+esc(state.feedback[m.id])+'</p>';
+    rows += '<details><summary>'+esc(m.emoji)+' '+esc(m.title)+' ('+d+'/'+n+')</summary>'+inner+'</details>';
+  });
+  return '<h1 class="scribble">My Progress</h1>'
+  + '<div class="statgrid"><div class="stat"><b>'+pct+'%</b>overall</div>'
+  + '<div class="stat"><b>'+done+'/'+total+'</b>sections done</div>'
+  + '<div class="stat"><b>'+missedTotal+'</b>questions missed</div>'
+  + '<div class="stat"><b>'+modsDone+'/6</b>modules complete</div></div>'
+  + rows
+  + '<div class="btnrow"><button class="btn primary" id="printProgress">Print / Save as PDF</button></div>'
+  + '<p class="small">Your progress saves automatically in this browser. On a shared or public computer, use Clear saved data on the home page when you are done.</p>';
+}
+function openPrintWindow(title, bodyHtml){
+  const w = window.open("", "_blank", "width=800,height=900");
+  if(!w){ alert("Please allow pop-ups for this site to print."); return; }
+  w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+esc(title)+'</title>'
+  + '<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">'
+  + '<style>body{font-family:Archivo,sans-serif;font-size:16px;line-height:1.55;color:#171713;background:#fdfdf8;max-width:640px;margin:30px auto;padding:20px}'
+  + 'h1,h2{font-family:Archivo,sans-serif;font-weight:800;letter-spacing:-.02em} .box{border:1px solid #171713;border-radius:18px;background:#fff;padding:24px} button{font-family:"IBM Plex Mono",monospace;font-size:13px;text-transform:uppercase;letter-spacing:.06em;padding:8px 14px;background:#ffb224;border:1px solid #ffb224;border-radius:8px}</style></head><body>'
+  + '<button onclick="window.print()">Print / Save as PDF</button>' + bodyHtml + '</body></html>');
+  w.document.close();
+}
+function certificateHtml(m, name){
+  const fb = state.feedback[m.id] || "";
+  const today = new Date().toLocaleDateString();
+  let notes = "";
+  m.sections.forEach(function(s){ if(state.notes[s.id]) notes += '<p><b>'+esc(s.title)+':</b> '+esc(state.notes[s.id])+'</p>'; });
+  return '<div class="box"><h1>Certificate of Completion</h1>'
+  + '<p>This certifies that</p><h2>'+esc(name || "Student")+'</h2>'
+  + '<p>completed the module</p><h2>'+esc(m.title)+'</h2>'
+  + '<p>AI Literacy Tutorial, version 2 * '+esc(today)+'</p>'
+  + (fb? '<h2>AI Feedback</h2><p>'+esc(fb)+'</p>' : '')
+  + (notes? '<h2>Notes</h2>'+notes : '')
+  + '<p style="font-size:40px">&#10003;</p>'
+  + '<p class="small">AI Literacy Tutorial * spc-ilab.xyz/ai-literacy-v2</p></div>';
+}
+function disclosureCertHtml(){
+  const today = new Date().toLocaleDateString();
+  return '<div class="box"><h1>AI Use Disclosure Certificate</h1>'
+  + '<p>Inspired by the SAID tool, San Jose State University * Generated '+esc(today)+'</p>'
+  + '<h2>Student</h2><p>'+esc(said.name)+'</p>'
+  + '<h2>Assignment</h2><p>'+esc(said.assignment)+' * Course: '+esc(said.course)+' * Instructor: '+esc(said.instructor)+'</p>'
+  + '<h2>AI Tool Used</h2><p>'+esc(said.toolName)+' ('+esc(said.toolType)+')</p>'
+  + '<h2>Purposes</h2><p>'+said.purposes.map(esc).join(", ")+'</p>'
+  + (said.context? '<h2>Additional Context</h2><p>'+esc(said.context)+'</p>' : '')
+  + '<p style="font-style:italic">Digital Signature: '+esc(said.signature)+'</p>'
+  + '<p class="small">AI Literacy Tutorial * spc-ilab.xyz/ai-literacy-v2 * Disclosure form inspired by SAID (San Jose State University)</p></div>';
+}
+function progressPrintHtml(){
+  const done = doneCount(), total = totalSections();
+  let rows = "";
+  MODULES.forEach(function(m){
+    rows += '<h2>'+esc(m.title)+' ('+(state.progress[m.id]||[]).length+'/'+m.sections.length+')</h2>';
+    m.sections.forEach(function(s){
+      const ans = state.quizAnswers[s.id];
+      rows += '<p><b>'+esc(s.title)+':</b> '+(isDone(m.id,s.id)?'done':'not done')
+        + (s.quiz && ans!==undefined ? ' * answer: '+esc(s.quiz.options[ans])+' (correct: '+esc(s.quiz.options[s.quiz.correct])+')' : '') + '</p>';
+    });
+    if(state.feedback[m.id]) rows += '<p><b>AI feedback:</b> '+esc(state.feedback[m.id])+'</p>';
+  });
+  return '<div class="box"><h1>My AI Literacy Progress</h1>'
+  + '<p>'+done+'/'+total+' sections complete</p>' + rows
+  + '<p class="small">Print or save as PDF, then email to yourself. No data is stored on our end.</p></div>';
+}
+
+function render(){
+  const app = document.getElementById("app");
+  if(view.name==="home"){ app.innerHTML = homeHtml(); bindHome(); }
+  else if(view.name==="framework"){ app.innerHTML = frameworkHtml(); }
+  else if(view.name==="explore"){ app.innerHTML = exploreHtml(); }
+  else if(view.name==="faculty"){ app.innerHTML = facultyHtml(); }
+  else if(view.name==="glossary"){ app.innerHTML = glossaryHtml(); }
+  else if(view.name==="module"){ app.innerHTML = moduleHtml(); bindModule(); }
+  else if(view.name==="summary"){ app.innerHTML = summaryHtml(); bindSummary(); }
+  else if(view.name==="progress"){ app.innerHTML = progressHtml(); bindProgress(); }
+  scribbleize();
+}
+function bindHome(){
+  document.querySelectorAll("[data-module]").forEach(function(b){
+    b.addEventListener("click", function(){ openModule(parseInt(b.getAttribute("data-module"),10)); });
+  });
+  const cd = document.getElementById("clearData");
+  if(cd) cd.addEventListener("click", function(){
+    if(window.confirm("Clear all saved progress, notes, and feedback for AI Literacy v2?")){
+      try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+      state = load(); render();
+    }
+  });
+  const box = document.getElementById("disciplineBox");
+  const sel = document.createElement("select");
+  sel.id = "discSel";
+  sel.setAttribute("aria-label","Customize for your discipline");
+  Object.keys(DISCIPLINES).forEach(function(k){
+    const o = document.createElement("option"); o.value=k; o.textContent=DISCIPLINES[k].label; sel.appendChild(o);
+  });
+  const panel = document.createElement("div");
+  panel.innerHTML = '<label for="discSel">Customize for your discipline:</label>';
+  panel.appendChild(sel);
+  const out = document.createElement("div"); out.id="discOut";
+  out.innerHTML = disciplineHtml("general");
+  panel.appendChild(out); box.appendChild(panel);
+  sel.addEventListener("change", function(){ out.innerHTML = disciplineHtml(sel.value); scribbleize(); });
+}
+function bindModule(){
+  const m = MODULES[activeModule];
+  document.querySelectorAll("[data-section]").forEach(function(b){
+    b.addEventListener("click", function(){ openSection(parseInt(b.getAttribute("data-section"),10)); });
+  });
+  const prev = document.getElementById("prevSec");
+  if(prev) prev.addEventListener("click", function(){ sectionIdx--; go({name:"module"}); });
+  const next = document.getElementById("nextSec");
+  if(next) next.addEventListener("click", function(){ sectionIdx++; go({name:"module"}); });
+  const ts = document.getElementById("toSummary");
+  if(ts) ts.addEventListener("click", function(){ go({name:"summary"}); });
+  const sec = m.sections[sectionIdx];
+  document.querySelectorAll("[data-notes]").forEach(function(t){
+    t.addEventListener("input", function(){ state.notes[t.getAttribute("data-notes")] = t.value; save(); });
+  });
+  if(sec.quiz){
+    document.querySelectorAll("[data-opt]").forEach(function(b){
+      b.addEventListener("click", function(){ quizSel[sec.id]=parseInt(b.getAttribute("data-opt"),10); render(); });
+    });
+    const sub = document.getElementById("submitQuiz");
+    if(sub) sub.addEventListener("click", function(){
+      const chosen = quizSel[sec.id];
+      state.quizAnswers[sec.id]=chosen; quizDone[sec.id]=true;
+      if(chosen===sec.quiz.correct){ delete state.missed[sec.id]; }
+      else { state.missed[sec.id]=true; }
+      completeSection(m.id, sec.id, chosen===sec.quiz.correct); save(); render();
+    });
+    const retry = document.getElementById("retryQuiz");
+    if(retry) retry.addEventListener("click", function(){
+      delete state.quizAnswers[sec.id]; delete quizDone[sec.id]; delete quizSel[sec.id];
+      delete state.missed[sec.id]; save(); render();
+    });
+  }
+  if(sec.content === "__INTERACTIVE__") bindLab(m, sec);
+  if(sec.content === "__SAID__") bindSaid(m, sec);
+}
+function bindLab(m, sec){
+  document.querySelectorAll("[data-labmode]").forEach(function(b){
+    b.addEventListener("click", function(){ lab.mode=b.getAttribute("data-labmode"); lab.messages=[]; lab.thinking=false; render(); });
+  });
+  const send = document.getElementById("labSend");
+  const input = document.getElementById("labInput");
+  async function doSend(){
+    const text = input.value.trim(); if(!text || lab.thinking) return;
+    lab.messages.push({role:"user", content:text}); input.value="";
+    lab.thinking=true; render();
+    const reply = await callClaude(lab.messages, SYSTEMS[lab.mode]);
+    lab.thinking=false; lab.messages.push({role:"assistant", content:reply}); render();
+    const chat = document.querySelector(".chat"); if(chat) chat.scrollTop = chat.scrollHeight;
+  }
+  if(send) send.addEventListener("click", doSend);
+  if(input) input.addEventListener("keydown", function(e){
+    if(e.key==="Enter" && !e.shiftKey){ e.preventDefault(); doSend(); }
+  });
+  const done = document.getElementById("labDone");
+  if(done) done.addEventListener("click", function(){ completeSection(m.id, sec.id, true); save(); render(); });
+  const skip = document.getElementById("labSkip");
+  if(skip) skip.addEventListener("click", function(){ if(sectionIdx < m.sections.length-1){ sectionIdx++; go({name:"module"}); } else { go({name:"home"}); } });
+}
+function bindSaid(m, sec){
+  document.querySelectorAll("[data-said]").forEach(function(el){
+    const key = el.getAttribute("data-said");
+    if(el.type==="checkbox"){ el.addEventListener("change", function(){ said.confirm=el.checked; render(); }); }
+    else if(el.tagName==="SELECT"){ el.addEventListener("change", function(){ said[key]=el.value; render(); }); }
+    else { el.addEventListener("input", function(){ said[key]=el.value; }); el.addEventListener("change", function(){ render(); }); }
+  });
+  document.querySelectorAll("[data-purpose]").forEach(function(b){
+    b.addEventListener("click", function(){
+      const p = b.getAttribute("data-purpose");
+      const i = said.purposes.indexOf(p);
+      if(i>=0) said.purposes.splice(i,1); else said.purposes.push(p);
+      render();
+    });
+  });
+  const sub = document.getElementById("saidSubmit");
+  if(sub) sub.addEventListener("click", function(){
+    said.submitted=true; completeSection(m.id, sec.id, true); save(); render();
+  });
+  const pr = document.getElementById("saidPrint");
+  if(pr) pr.addEventListener("click", function(){ openPrintWindow("AI Use Disclosure Certificate", disclosureCertHtml()); });
+  const nw = document.getElementById("saidNew");
+  if(nw) nw.addEventListener("click", function(){ said=null; render(); });
+}
+function bindSummary(){
+  const m = MODULES[activeModule];
+  const nameInput = document.getElementById("fbName");
+  if(nameInput) nameInput.addEventListener("input", function(){ certName = nameInput.value; });
+  const gf = document.getElementById("genFeedback");
+  if(gf) gf.addEventListener("click", async function(){
+    const name = (document.getElementById("fbName").value || "Student").trim() || "Student";
+    certName = name;
+    const out = document.getElementById("fbOut");
+    out.innerHTML = '<p>Generating feedback...</p>';
+    let notesText = "";
+    m.sections.forEach(function(s){ if(state.notes[s.id]) notesText += s.title+": "+state.notes[s.id]+"\n"; });
+    let prompt;
+    if(notesText){
+      prompt = 'A student named '+name+' just completed the "'+m.title+'" module of an AI literacy tutorial. Here are their notes from each section:\n\n'+notesText+'\nPlease provide: 1) A warm, encouraging 2-3 sentence summary of what they covered. 2) Two or three specific observations about their thinking based on their notes. 3) One actionable suggestion for applying this knowledge. Keep the total response under 250 words. Address them by first name.';
+    } else {
+      prompt = 'A student named '+name+' just completed the "'+m.title+'" module ('+m.tagline+') of an AI literacy tutorial. They did not leave notes. Please provide: 1) A warm 2-sentence summary of the key ideas from this module. 2) Two practical ways they can apply what they learned. Keep it under 150 words and address them by first name.';
+    }
+    const fb = await callClaude([{role:"user", content:prompt}], FEEDBACK_SYSTEM);
+    if(fb.indexOf("Connection error")===0){
+      out.innerHTML = '<div class="callout"><p>AI feedback requires the Cloudflare Worker to be configured. You can still generate your certificate below.</p></div>';
+    } else {
+      state.feedback[m.id]=fb; save();
+      pingAnalytics("feedback_generated",{moduleId:m.id});
+      out.innerHTML = '<div class="callout"><p>'+esc(fb)+'</p></div>';
+    }
+  });
+  const gc = document.getElementById("genCert");
+  if(gc) gc.addEventListener("click", function(){
+    const name = (document.getElementById("fbName").value || "").trim();
+    openPrintWindow("Certificate of Completion", certificateHtml(m, name));
+  });
+}
+function bindProgress(){
+  const pp = document.getElementById("printProgress");
+  if(pp) pp.addEventListener("click", function(){ openPrintWindow("My AI Literacy Progress", progressPrintHtml()); });
+}
+document.addEventListener("click", function(e){
+  const nav = e.target.closest("[data-nav]");
+  if(nav){ e.preventDefault(); const v = nav.getAttribute("data-nav");
+    if(v==="home") go({name:"home"});
+    else if(v==="framework") go({name:"framework"});
+    else if(v==="explore") go({name:"explore"});
+    else if(v==="faculty") go({name:"faculty"});
+    else if(v==="glossary") go({name:"glossary"});
+    else if(v==="progress") go({name:"progress"});
+  }
+});
+pingAnalytics("page_view",{referrer:document.referrer, ua:navigator.userAgent.slice(0,80)});
+render();
+</script>
+
+</body>
+</html>
