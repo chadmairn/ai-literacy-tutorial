@@ -8,6 +8,7 @@ A single file tutorial that teaches college students how to use AI well: how it 
 ## What is inside
 
 - 6 modules, 23 sections, 20 quizzes
+- Hands-on LLM simulators in Module 1: next-token prediction with temperature, compression losing detail, and a model-size calculator
 - A Live Practice Lab with three modes: Free Practice, Prompt Critic, and a Socratic Tutor that answers questions with questions
 - An AI Use Disclosure tool, inspired by the SAID tool developed at San Jose State University, with a printable disclosure certificate
 - A 12 term glossary with hover definitions, and a discipline customizer in the Live Practice Lab that tailors prompt examples to a student's field, with copy buttons so students can paste an example straight into the lab
@@ -41,6 +42,8 @@ There is exactly one tutorial file. The canonical source is kept in the Innovati
 3. Keep the copies identical. Divergent versions caused real confusion in December 2026; one file, two homes.
 
 ## History
+
+- **December 26, 2026:** Added the three LLM simulators to Module 1 (compression and model size in "What is a Large Language Model?", next-token prediction in "How Does It Generate Text?") ahead of the GitHub Pages publish.
 
 - **2025:** Original tutorial published on GitHub Pages. The lab ran through a Cloudflare Worker to Claude Sonnet 4.5, paid from a small API credit.
 - **November 2026:** A second version added the Department of Labor framework material and a site matched design.
