@@ -927,6 +927,113 @@ function CopyButton({text, color}){
   );
 }
 
+
+// ── LLM simulators (added Dec 26, 2026 from How LLMs Work) ─────────────────
+function SimCard({title, children}){
+  return (
+    <div style={{marginTop:24,padding:20,background:C.surface||C.card,border:`1px solid ${C.border}`,borderRadius:16}}>
+      <div style={{fontSize:12,fontWeight:800,letterSpacing:1,textTransform:"uppercase",color:C.accent,marginBottom:6}}>Try it</div>
+      <h4 style={{margin:"0 0 10px",fontSize:17,color:C.white}}>{title}</h4>
+      {children}
+    </div>
+  );
+}
+function SimBar({label, pct, display, color, picked}){
+  return (
+    <div style={{display:"grid",gridTemplateColumns:"92px 1fr 64px",gap:10,alignItems:"center",margin:"7px 0",fontSize:14}}>
+      <span style={{fontWeight:picked?800:500,color:picked?C.accent:C.text}}>{label}</span>
+      <span style={{height:14,background:C.border+"66",borderRadius:7,overflow:"hidden",display:"block"}}>
+        <span style={{display:"block",height:"100%",width:Math.max(1,Math.min(100,pct))+"%",background:picked?C.accent4:(color||C.accent),borderRadius:7,transition:"width 0.25s"}}></span>
+      </span>
+      <span style={{textAlign:"right",color:C.muted,fontVariantNumeric:"tabular-nums"}}>{display}</span>
+    </div>
+  );
+}
+function NextTokenSim(){
+  const candidates=[["mat",0.42],["floor",0.24],["roof",0.14],["couch",0.11],["moon",0.05],["banana",0.04]];
+  const [temp,setTemp]=useState(0.8);
+  const [picked,setPicked]=useState(null);
+  const [tally,setTally]=useState({});
+  const scaled=candidates.map(c=>Math.pow(c[1],1/temp));
+  const sum=scaled.reduce((a,b)=>a+b,0);
+  const probs=scaled.map(x=>x/sum);
+  const total=Object.values(tally).reduce((a,b)=>a+b,0);
+  const pick=()=>{
+    let r=Math.random(), acc=0, chosen=candidates[candidates.length-1][0];
+    for(let i=0;i<candidates.length;i++){ acc+=probs[i]; if(r<acc){ chosen=candidates[i][0]; break; } }
+    setPicked(chosen);
+    setTally(t=>({...t,[chosen]:(t[chosen]||0)+1}));
+  };
+  return (
+    <SimCard title="Predicting the next token">
+      <p style={{color:C.muted,lineHeight:1.6,margin:"0 0 14px"}}>A toy version, with made-up scores, but the shape is real: a few likely continuations and a long tail of unlikely ones. Temperature controls how adventurous the pick is. Low temperature plays it safe, high temperature flattens the odds.</p>
+      <div style={{fontSize:19,fontWeight:700,marginBottom:14}}>The cat sat on the <span style={{color:C.accent,borderBottom:`2px dashed ${C.accent}`,padding:"0 8px"}}>{picked||"?"}</span></div>
+      {candidates.map((c,i)=>(<SimBar key={c[0]} label={c[0]} pct={probs[i]*100} display={(probs[i]*100<0.1?"<0.1":(probs[i]*100).toFixed(1))+"%"} picked={picked===c[0]}/>))}
+      <label style={{display:"block",marginTop:16,fontWeight:700,fontSize:14}}>Temperature {temp.toFixed(1)}
+        <input type="range" min="0.1" max="2" step="0.1" value={temp} onChange={e=>setTemp(parseFloat(e.target.value))} style={{width:"100%",marginTop:8}} aria-label="Temperature"/>
+      </label>
+      <div style={{display:"flex",justifyContent:"space-between",color:C.muted,fontSize:12}}><span>0.1 predictable</span><span>2.0 wild</span></div>
+      <div style={{display:"flex",gap:10,flexWrap:"wrap",marginTop:16}}>
+        <button type="button" onClick={pick} style={{padding:"11px 20px",background:C.accent,color:"#fff",border:"none",borderRadius:10,cursor:"pointer",fontWeight:700,fontFamily:"inherit"}}>Pick the next token</button>
+        <button type="button" onClick={()=>{setPicked(null);setTally({});}} style={{padding:"11px 18px",background:"transparent",color:C.muted,border:`1px solid ${C.border}`,borderRadius:10,cursor:"pointer",fontWeight:700,fontFamily:"inherit"}}>Reset tally</button>
+      </div>
+      <p style={{color:C.muted,lineHeight:1.6,margin:"14px 0 0"}} aria-live="polite">{picked?`It picked "${picked}". Run it again: at low temperature the favorite almost always wins, at high temperature the banana gets its chance.`:"Press the button and see which word the odds hand you."}</p>
+      {total>0&&<p style={{color:C.muted,fontSize:13,margin:"8px 0 0"}}>Picks so far ({total}): {candidates.filter(c=>tally[c[0]]).map(c=>c[0]+" "+tally[c[0]]).join(", ")}.</p>}
+    </SimCard>
+  );
+}
+function CompressionSim(){
+  const stages=[
+    {at:0,label:"Original: every detail present",detail:100,text:"On February 9, 2023, writer Ted Chiang argued in The New Yorker that ChatGPT is like a blurry JPEG of the web: it keeps the gist of what it read, but exact wording is gone."},
+    {at:25,label:"Light compression: dates and venue slip",detail:72,text:"In 2023, writer Ted Chiang argued that ChatGPT is like a blurry JPEG of the web, keeping the gist but losing exact wording."},
+    {at:50,label:"More compression: names blur",detail:45,text:"A writer once compared AI chatbots to a blurry photo of the internet, since they remember the general idea rather than exact text."},
+    {at:75,label:"Heavy compression: meaning starts to bend",detail:22,text:"Someone said AI is basically a picture of the internet, so it sort of remembers everything it read."},
+    {at:100,label:"Too far: fluent, confident, and wrong",detail:6,text:"AI stores a photo of the whole internet inside itself, so its answers are exact copies of real web pages."}
+  ];
+  const [v,setV]=useState(0);
+  const stage=[...stages].reverse().find(s=>v>=s.at)||stages[0];
+  return (
+    <SimCard title="Losing detail, keeping the gist">
+      <p style={{color:C.muted,lineHeight:1.6,margin:"0 0 14px"}}>A model stores patterns, not a copy of the internet. Drag the slider and watch one precise sentence get compressed. Notice the last stage: it still reads smoothly, but it has quietly become wrong. That is the failure mode to watch for in real answers.</p>
+      <div style={{padding:16,border:`1px solid ${C.border}`,borderRadius:12,background:C.card}}>
+        <p style={{margin:0,lineHeight:1.65,filter:`blur(${(v/100*0.9).toFixed(2)}px)`}}>{stage.text}</p>
+      </div>
+      <p style={{fontWeight:700,margin:"14px 0 8px"}}>{stage.label}</p>
+      <label style={{display:"block",fontWeight:700,fontSize:14}}>Compression {v}%
+        <input type="range" min="0" max="100" step="1" value={v} onChange={e=>setV(parseInt(e.target.value,10))} style={{width:"100%",marginTop:8}} aria-label="Compression"/>
+      </label>
+      <div style={{display:"flex",justifyContent:"space-between",color:C.muted,fontSize:12}}><span>Original</span><span>Heavily compressed</span></div>
+      <p style={{color:C.muted,fontSize:13,margin:"14px 0 6px"}}>Detail retained: {stage.detail}%</p>
+      <div style={{height:12,background:C.border+"66",borderRadius:6,overflow:"hidden"}}><div style={{height:"100%",width:stage.detail+"%",background:C.accent,transition:"width 0.25s"}}></div></div>
+      <p style={{color:C.muted,fontSize:13,lineHeight:1.6,margin:"12px 0 0"}}>The blurry JPEG comparison is Ted Chiang's, from The New Yorker, February 9, 2023. It is an analogy, not the mechanism, and some text is memorized near word for word.</p>
+    </SimCard>
+  );
+}
+function ModelSizeSim(){
+  const bitOptions=[2,3,4,5,6,8,16];
+  const [params,setParams]=useState(70);
+  const [bitsIdx,setBitsIdx]=useState(2);
+  const bits=bitOptions[bitsIdx];
+  const gb=params*bits/8, full=params*16/8;
+  const fmt=x=>x>=100?Math.round(x)+" GB":x>=10?(Math.round(x*10)/10)+" GB":(Math.round(x*100)/100)+" GB";
+  return (
+    <details style={{marginTop:16,padding:16,border:`1px solid ${C.border}`,borderRadius:14}}>
+      <summary style={{cursor:"pointer",fontWeight:800}}>Deep dive: how big is a model file?</summary>
+      <p style={{color:C.muted,lineHeight:1.6}}>One line of arithmetic explains most model downloads: size in GB = parameters in billions x bits per weight / 8. Quantization stores each weight with fewer bits, rounding it to a coarser value.</p>
+      <label style={{display:"block",fontWeight:700,fontSize:14,marginTop:12}}>Parameters {params} billion
+        <input type="range" min="1" max="200" step="1" value={params} onChange={e=>setParams(parseInt(e.target.value,10))} style={{width:"100%",marginTop:8}} aria-label="Parameters in billions"/>
+      </label>
+      <label style={{display:"block",fontWeight:700,fontSize:14,marginTop:12}}>Bits per weight {bits} bits
+        <input type="range" min="0" max="6" step="1" value={bitsIdx} onChange={e=>setBitsIdx(parseInt(e.target.value,10))} style={{width:"100%",marginTop:8}} aria-label="Bits per weight"/>
+      </label>
+      <div style={{fontSize:30,fontWeight:800,margin:"16px 0 4px"}}>{fmt(gb)} <span style={{fontSize:14,color:C.muted,fontWeight:500}}>before overhead{bits===16?"":`, about ${Math.round(gb/full*100)}% of the 16-bit size`}</span></div>
+      <SimBar label={bits+"-bit (yours)"} pct={gb/full*100} display={fmt(gb)}/>
+      <SimBar label="16-bit (full)" pct={100} display={fmt(full)} color={C.accent2}/>
+      <p style={{color:C.muted,fontSize:13,lineHeight:1.6}}>Real files run a bit larger. A real 4-bit build of a 70B model typically lands around 38 to 43 GB once scales and mixed precision are included, and running it needs extra memory for the context cache.</p>
+    </details>
+  );
+}
+
 // ── SectionView ───────────────────────────────────────────────────────────────
 function SectionView({section, moduleColor, onQuizComplete, notes, onNoteUpdate, quizAnswers, onOpenLab, returnToExplore, onReturnToExplore}) {
   return (
@@ -936,6 +1043,8 @@ function SectionView({section, moduleColor, onQuizComplete, notes, onNoteUpdate,
         <button type="button" onClick={onReturnToExplore} style={{display:"inline-flex",alignItems:"center",gap:6,marginBottom:16,padding:"8px 14px",background:moduleColor+"15",border:`1px solid ${moduleColor}`,borderRadius:8,color:moduleColor,cursor:"pointer",fontSize:13,fontWeight:700,fontFamily:"inherit"}}>← Back to Explore AI Uses</button>
       )}
       {section.content==="__INTERACTIVE__"?<PracticeLab moduleColor={moduleColor}/>:section.content==="__SAID__"?<SAIDEmbed/>:section.content==="__EXPLORE_ACTIVITY__"?<ExploreActivity moduleColor={moduleColor} onOpenLab={onOpenLab} sectionId={section.id} notes={notes} onNoteUpdate={onNoteUpdate}/>:<ContentBlock text={section.content}/>}
+      {section.id==="llm-basics"&&<><CompressionSim/><ModelSizeSim/></>}
+      {section.id==="how-output"&&<NextTokenSim/>}
       {section.quiz&&<Quiz key={section.id} quiz={section.quiz} savedAnswer={quizAnswers[section.id]} onComplete={(wasCorrect, answerIdx)=>onQuizComplete(wasCorrect, answerIdx)}/>}
       {section.content!=="__INTERACTIVE__"&&section.content!=="__SAID__"&&(
         <NotesBox sectionId={section.id} notes={notes} onUpdate={onNoteUpdate} moduleColor={moduleColor}/>
